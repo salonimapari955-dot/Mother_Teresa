@@ -1,19 +1,21 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { ArrowDown, Check, ChevronDown, ShieldCheck, Sparkles } from 'lucide-react'
-import DonationForm from '../components/donate/DonationForm'
+import { Link, useSearchParams } from 'react-router-dom'
+import { ArrowDown, ArrowRight, Check, ChevronDown, Mail, Phone, ShieldCheck, Sparkles } from 'lucide-react'
+// import DonationForm from '../components/donate/DonationForm'
+import ScanToDonateCard from '../components/donate/ScanToDonateCard'
 import {
   DONATION_BENEFITS,
   DONATION_FAQS,
   DONATION_IMPACT_NOTES,
   DONATION_PROCESS_STEPS,
+  SITE_CONTACT,
   SITE_IMAGES,
   SITE_NAME,
 } from '../constants/site'
 
 function getImpactNote(amount) {
   if (!amount || amount < 1) {
-    return 'Select an amount on the right to see how your gift directly helps on the ground.'
+    return 'Select a quick amount or scan the QR code to see how your gift directly helps on the ground.'
   }
   const match = DONATION_IMPACT_NOTES.find((item) => amount >= item.min)
   return match ? match.text : DONATION_IMPACT_NOTES[DONATION_IMPACT_NOTES.length - 1].text
@@ -64,11 +66,11 @@ function DonatePage() {
                 onClick={scrollToDonateSection}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3cc88f] to-[#1a7a50] px-7 py-3.5 text-sm font-bold text-white shadow-md transition hover:opacity-95 sm:w-auto"
               >
-                Proceed to Donation Form
+                Scan QR Code to Donate
                 <ArrowDown className="h-4 w-4" />
               </button>
               <span className="text-center text-xs font-medium text-[#7d8c86] sm:text-left">
-                One-time or monthly &bull; 80G tax benefit &bull; Official receipt
+                Instant UPI QR &bull; Zero gateway fee &bull; 80G eligible
               </span>
             </div>
           </div>
@@ -89,7 +91,7 @@ function DonatePage() {
         </div>
       </section>
 
-      {/* Main 2-Column Donation Form Section (matches reference lp-form-section) */}
+      {/* Main 2-Column Donation Section */}
       <section
         id="donate-section"
         className="border-b border-[#eaefec] bg-[#f8faf9] py-12 sm:py-16"
@@ -111,7 +113,7 @@ function DonatePage() {
               children, families, and communities in need.
             </p>
 
-            {/* Live Impact Card linked to selected amount */}
+            {/* Live Impact Card */}
             <div className="mt-6 rounded-2xl border border-[#b8e8d0] bg-white p-5 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1a9c68]">
                 <Sparkles className="h-4 w-4 shrink-0" />
@@ -154,13 +156,21 @@ function DonatePage() {
             </div>
           </div>
 
-          {/* Right: Sticky Donation Form Card */}
+          {/* Right: Scan to Donate QR Card (DonationForm commented out for now) */}
           <div className="lg:sticky lg:top-24 lg:col-span-6">
+            <ScanToDonateCard
+              key={initialCause}
+              initialCause={initialCause}
+              onAmountChange={setLiveAmount}
+            />
+
+            {/* Donation form kept commented out until online gateway integration is enabled:
             <DonationForm
               key={initialCause}
               initialCause={initialCause}
               onAmountChange={setLiveAmount}
             />
+            */}
           </div>
         </div>
       </section>
@@ -198,27 +208,58 @@ function DonatePage() {
 
       {/* Frequently Asked Questions */}
       <section className="border-t border-[#eef3f0] bg-[#f8faf9] py-14 sm:py-16">
-        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-10">
-          <div className="text-center">
+        <div className="mx-auto grid w-full max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
+          <div className="lg:col-span-5">
             <p className="text-xs font-bold uppercase tracking-widest text-[#1a9c68]">FAQ</p>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#101f1a] sm:text-3xl">
-              Frequently Asked Questions
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#101f1a] sm:text-3xl lg:text-4xl">
+              Frequently Asked{' '}
+              <span className="font-editorial font-semibold italic text-[#1a9c68]">
+                Questions
+              </span>
             </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#4d5c56] sm:text-base">
+              Everything you need to know about scanning to donate, 80G tax exemption receipts,
+              and how your contribution supports our on-ground programs.
+            </p>
+
+            <div className="mt-6 rounded-2xl border border-[#d9ece3] bg-white p-5 shadow-xs sm:p-6">
+              <p className="text-sm font-bold text-[#101f1a]">Still have a question?</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#4d5c56]">
+                Reach out to our team for receipt queries, bank transfers, or CSR partnerships.
+              </p>
+              <div className="mt-4 space-y-2 text-xs font-semibold text-[#155738]">
+                <p className="flex items-center gap-2">
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#1a9c68]" />
+                  <span>{SITE_CONTACT.phone}</span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-[#1a9c68]" />
+                  <span className="break-all">{SITE_CONTACT.email}</span>
+                </p>
+              </div>
+              <Link
+                to="/contact"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#1a9c68] hover:underline"
+              >
+                Contact our team
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
 
-          <div className="mt-9 space-y-3">
+          <div className="space-y-3 lg:col-span-7">
             {DONATION_FAQS.map((faq, index) => {
               const isOpen = openFaq === index
               return (
                 <div
                   key={faq.question}
-                  className="overflow-hidden rounded-xl border border-[#e2e8e5] bg-white"
+                  className="overflow-hidden rounded-xl border border-[#e2e8e5] bg-white shadow-2xs"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : index)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-[#101f1a] transition hover:bg-[#f9fcfb]"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-[#101f1a] transition hover:bg-[#f9fcfb] sm:px-6 sm:text-[15px]"
                   >
                     <span>{faq.question}</span>
                     <ChevronDown
@@ -228,7 +269,7 @@ function DonatePage() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="border-t border-[#eef3f0] px-5 py-3.5 text-sm leading-relaxed text-[#4d5c56]">
+                    <div className="border-t border-[#eef3f0] px-5 py-4 text-sm leading-relaxed text-[#4d5c56] sm:px-6">
                       {faq.answer}
                     </div>
                   )}

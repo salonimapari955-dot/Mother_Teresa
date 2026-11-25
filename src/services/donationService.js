@@ -1,5 +1,5 @@
 /**
- * Frontend service helpers for donation, contact, and newsletter workflows.
+ * Frontend service helpers for donation and contact workflows.
  * Currently simulates backend responses cleanly so API endpoints can be wired later.
  */
 
@@ -22,13 +22,6 @@ export function submitContactMessage(payload) {
   return {
     ticketId: generateReferenceId('MSG'),
     submittedAt: new Date().toISOString(),
-    ...payload,
-  }
-}
-
-export function submitNewsletterSubscription(payload) {
-  return {
-    subscribedAt: new Date().toISOString(),
     ...payload,
   }
 }
