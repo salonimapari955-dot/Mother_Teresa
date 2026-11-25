@@ -215,7 +215,7 @@ function AboutPage() {
             </div>
             <div className="flex w-full shrink-0 flex-col gap-3 sm:flex-row lg:w-auto lg:flex-col">
               <Link
-                to="/donate"
+                to="/donate#scan-to-donate"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3cc88f] to-[#1a7a50] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition hover:opacity-95"
               >
                 <Heart className="h-4 w-4 fill-current" />

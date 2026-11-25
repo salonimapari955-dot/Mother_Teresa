@@ -167,7 +167,7 @@ function ContactPage() {
                           Send Another Message
                         </button>
                         <Link
-                          to="/donate"
+                          to="/donate#scan-to-donate"
                           className="rounded-lg border border-[#b8e8d0] bg-white px-4 py-2 text-xs font-bold text-[#155738] hover:bg-[#e9f8f1]"
                         >
                           Go to Donate Page

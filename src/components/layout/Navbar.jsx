@@ -34,7 +34,7 @@ function Navbar() {
 
         <div className="hidden items-center gap-3 md:flex">
           <Link
-            to="/donate"
+            to="/donate#scan-to-donate"
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#3cc88f] to-[#1a7a50] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:opacity-95"
           >
             <Heart className="h-4 w-4 fill-current" />
@@ -73,7 +73,7 @@ function Navbar() {
               </NavLink>
             ))}
             <Link
-              to="/donate"
+              to="/donate#scan-to-donate"
               onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3cc88f] to-[#1a7a50] px-4 py-3 text-sm font-bold text-white"
             >

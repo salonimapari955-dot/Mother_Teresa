@@ -3,7 +3,7 @@ import { Check, Copy, Landmark, QrCode, ShieldCheck, Smartphone } from 'lucide-r
 import { QRCodeSVG } from 'qrcode.react'
 import { SITE_CONTACT, UPI_DETAILS } from '../../constants/site'
 
-function buildUpiUri({ amount, cause }) {
+function buildUpiUri(cause) {
   const params = new URLSearchParams({
     pa: UPI_DETAILS.upiId,
     pn: UPI_DETAILS.payeeName,
@@ -11,26 +11,14 @@ function buildUpiUri({ amount, cause }) {
     tn: cause && cause !== 'Where Needed Most' ? `Donation - ${cause}` : 'NGO Donation',
   })
 
-  if (amount > 0) {
-    params.set('am', String(amount))
-  }
-
   return `upi://pay?${params.toString()}`
 }
 
-function ScanToDonateCard({ initialCause = 'Where Needed Most', onAmountChange }) {
-  const [selectedAmount, setSelectedAmount] = useState(0)
+function ScanToDonateCard({ initialCause = 'Where Needed Most' }) {
   const [copiedUpi, setCopiedUpi] = useState(false)
   const [showBankDetails, setShowBankDetails] = useState(false)
 
-  const upiUri = buildUpiUri({ amount: selectedAmount, cause: initialCause })
-
-  const handleSelectAmount = (amount) => {
-    setSelectedAmount(amount)
-    if (onAmountChange) {
-      onAmountChange(amount)
-    }
-  }
+  const upiUri = buildUpiUri(initialCause)
 
   const handleCopyUpi = async () => {
     try {
@@ -44,8 +32,8 @@ function ScanToDonateCard({ initialCause = 'Where Needed Most', onAmountChange }
 
   return (
     <div
-      id="donate-form-card"
-      className="rounded-2xl border border-[#e2e8e5] border-t-4 border-t-[#3cc88f] bg-white p-5 shadow-xl shadow-emerald-950/5 sm:p-7"
+      id="scan-to-donate"
+      className="scroll-mt-24 rounded-2xl border border-[#e2e8e5] border-t-4 border-t-[#3cc88f] bg-white p-5 shadow-xl shadow-emerald-950/5 sm:p-7"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
@@ -57,7 +45,7 @@ function ScanToDonateCard({ initialCause = 'Where Needed Most', onAmountChange }
             Scan to Donate
           </h3>
           <p className="mt-0.5 text-xs text-[#6b7c75]">
-            Scan this QR code with any UPI app to donate directly
+            Scan this QR code with any UPI app and enter your contribution amount
           </p>
         </div>
 
@@ -68,52 +56,24 @@ function ScanToDonateCard({ initialCause = 'Where Needed Most', onAmountChange }
         )}
       </div>
 
-      {/* Optional Quick Amount Chips */}
-      <div className="mt-5">
-        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#6b7c75]">
-          Select amount (optional)
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {UPI_DETAILS.quickAmounts.map((amt) => {
-            const isActive = selectedAmount === amt
-            return (
-              <button
-                key={amt}
-                type="button"
-                onClick={() => handleSelectAmount(amt)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition sm:text-sm ${
-                  isActive
-                    ? 'border-[#1a7a50] bg-[#1a7a50] text-white shadow-xs'
-                    : 'border-[#dce4e0] bg-[#f9fcfb] text-[#16241f] hover:border-[#3cc88f]'
-                }`}
-              >
-                {amt === 0 ? 'Any Amount' : `₹${amt.toLocaleString('en-IN')}`}
-              </button>
-            )
-          })}
-        </div>
-      </div>
-
       {/* Scannable UPI QR Box */}
       <div className="mt-5 flex flex-col items-center rounded-2xl border border-[#d9ece3] bg-gradient-to-b from-[#f9fcfb] to-[#f0faf6] p-5 text-center sm:p-6">
         <div className="rounded-2xl border border-[#cce3d8] bg-white p-4 shadow-sm">
           <QRCodeSVG
             value={upiUri}
-            size={200}
+            size={210}
             level="M"
             bgColor="#ffffff"
             fgColor="#0b3326"
-            className="h-44 w-44 sm:h-52 sm:w-52"
+            className="h-48 w-48 sm:h-52 sm:w-52"
           />
         </div>
 
         <p className="mt-4 text-sm font-bold text-[#101f1a]">
-          {selectedAmount > 0
-            ? `Scan to pay ₹${selectedAmount.toLocaleString('en-IN')}`
-            : 'Scan & enter any amount in your UPI app'}
+          Scan &amp; enter any amount directly in your UPI app
         </p>
 
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-[#4d5c56]">
+        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-[#4d5c56]">
           <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 shadow-2xs">
             <Smartphone className="h-3 w-3 text-[#1a9c68]" />
             Google Pay

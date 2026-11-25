@@ -40,7 +40,6 @@ export const SITE_CONTACT = {
 export const UPI_DETAILS = {
   upiId: 'willdonationngo@upi',
   payeeName: 'Will Donation NGO',
-  quickAmounts: [0, 250, 500, 1000, 2000],
   bankName: 'State Bank of India',
   accountName: 'Will Donation NGO Trust',
   accountNumber: '0000 1234 5678 9012',

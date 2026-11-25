@@ -41,7 +41,7 @@ function Footer() {
               ))}
               <li>
                 <Link
-                  to="/donate"
+                  to="/donate#scan-to-donate"
                   className="font-semibold text-[#3cc88f] transition hover:underline"
                 >
                   Scan to Donate
@@ -58,7 +58,7 @@ function Footer() {
               {NGO_PROGRAMS.map((program) => (
                 <li key={program.id}>
                   <Link
-                    to={`/donate?cause=${encodeURIComponent(program.category)}`}
+                    to={`/donate?cause=${encodeURIComponent(program.category)}#scan-to-donate`}
                     className="text-emerald-100/85 transition hover:text-[#3cc88f]"
                   >
                     {program.title}

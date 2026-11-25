@@ -74,7 +74,7 @@ function ProgramsPage() {
 
                   <div className="mt-7">
                     <Link
-                      to={`/donate?cause=${encodeURIComponent(program.category)}`}
+                      to={`/donate?cause=${encodeURIComponent(program.category)}#scan-to-donate`}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3cc88f] to-[#1a7a50] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-95 sm:w-auto"
                     >
                       <Heart className="h-4 w-4 fill-current" />

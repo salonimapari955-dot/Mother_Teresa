@@ -1,36 +1,24 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowDown, ArrowRight, Check, ChevronDown, Mail, Phone, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowRight, Check, ChevronDown, Mail, Phone, ShieldCheck } from 'lucide-react'
 // import DonationForm from '../components/donate/DonationForm'
 import ScanToDonateCard from '../components/donate/ScanToDonateCard'
 import {
   DONATION_BENEFITS,
   DONATION_FAQS,
-  DONATION_IMPACT_NOTES,
   DONATION_PROCESS_STEPS,
   SITE_CONTACT,
   SITE_IMAGES,
   SITE_NAME,
 } from '../constants/site'
 
-function getImpactNote(amount) {
-  if (!amount || amount < 1) {
-    return 'Select a quick amount or scan the QR code to see how your gift directly helps on the ground.'
-  }
-  const match = DONATION_IMPACT_NOTES.find((item) => amount >= item.min)
-  return match ? match.text : DONATION_IMPACT_NOTES[DONATION_IMPACT_NOTES.length - 1].text
-}
-
 function DonatePage() {
   const [searchParams] = useSearchParams()
   const initialCause = searchParams.get('cause') || 'Where Needed Most'
   const [openFaq, setOpenFaq] = useState(0)
-  const [liveAmount, setLiveAmount] = useState(0)
 
-  const scrollToDonateSection = () => {
-    const targetId =
-      window.innerWidth <= 1023 ? 'donate-form-card' : 'donate-section'
-    const el = document.getElementById(targetId)
+  const scrollToQrScanner = () => {
+    const el = document.getElementById('scan-to-donate')
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
@@ -63,7 +51,7 @@ function DonatePage() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <button
                 type="button"
-                onClick={scrollToDonateSection}
+                onClick={scrollToQrScanner}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3cc88f] to-[#1a7a50] px-7 py-3.5 text-sm font-bold text-white shadow-md transition hover:opacity-95 sm:w-auto"
               >
                 Scan QR Code to Donate
@@ -113,21 +101,6 @@ function DonatePage() {
               children, families, and communities in need.
             </p>
 
-            {/* Live Impact Card */}
-            <div className="mt-6 rounded-2xl border border-[#b8e8d0] bg-white p-5 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1a9c68]">
-                <Sparkles className="h-4 w-4 shrink-0" />
-                <span>
-                  {liveAmount > 0
-                    ? `What ₹${liveAmount.toLocaleString('en-IN')} Makes Possible`
-                    : 'See Your Gift in Action'}
-                </span>
-              </div>
-              <p className="mt-2 text-sm font-medium leading-relaxed text-[#16241f]">
-                {getImpactNote(liveAmount)}
-              </p>
-            </div>
-
             {/* Field Snapshot + Checklist */}
             <div className="mt-6 overflow-hidden rounded-2xl border border-[#e2e8e5] bg-white">
               <img
@@ -158,18 +131,10 @@ function DonatePage() {
 
           {/* Right: Scan to Donate QR Card (DonationForm commented out for now) */}
           <div className="lg:sticky lg:top-24 lg:col-span-6">
-            <ScanToDonateCard
-              key={initialCause}
-              initialCause={initialCause}
-              onAmountChange={setLiveAmount}
-            />
+            <ScanToDonateCard key={initialCause} initialCause={initialCause} />
 
             {/* Donation form kept commented out until online gateway integration is enabled:
-            <DonationForm
-              key={initialCause}
-              initialCause={initialCause}
-              onAmountChange={setLiveAmount}
-            />
+            <DonationForm key={initialCause} initialCause={initialCause} />
             */}
           </div>
         </div>

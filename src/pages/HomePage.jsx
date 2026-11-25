@@ -72,7 +72,7 @@ function HomePage() {
 
             <div className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               <Link
-                to="/donate"
+                to="/donate#scan-to-donate"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3cc88f] to-[#1a7a50] px-7 py-3.5 text-base font-bold text-white shadow-md shadow-emerald-900/15 transition hover:opacity-95 sm:w-auto"
               >
                 <Heart className="h-4 w-4 fill-current" />
@@ -354,7 +354,7 @@ function HomePage() {
 
                 <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[#eef3f0] pt-5">
                   <Link
-                    to={`/donate?cause=${encodeURIComponent(activeProgram.category)}`}
+                    to={`/donate?cause=${encodeURIComponent(activeProgram.category)}#scan-to-donate`}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3cc88f] to-[#1a7a50] px-6 py-3 text-sm font-bold text-white shadow-xs transition hover:opacity-95 sm:w-auto"
                   >
                     <Heart className="h-4 w-4 fill-current" />
@@ -386,7 +386,7 @@ function HomePage() {
               </h2>
             </div>
             <Link
-              to="/donate"
+              to="/donate#scan-to-donate"
               className="text-sm font-bold text-[#1a9c68] hover:underline"
             >
               Contribute today &rarr;
@@ -428,7 +428,7 @@ function HomePage() {
             </p>
           </div>
           <Link
-            to="/donate"
+            to="/donate#scan-to-donate"
             className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#3cc88f] px-8 py-3.5 text-base font-bold text-[#0b3326] shadow-md transition hover:bg-[#32b57f] sm:w-auto"
           >
             <Heart className="h-4 w-4 fill-current" />
