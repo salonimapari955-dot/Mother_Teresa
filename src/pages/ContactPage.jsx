@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from 'lucide-react'
-import SectionHeading from '../components/common/SectionHeading'
-import { SITE_CONTACT } from '../constants/site'
+import { SITE_CONTACT, SITE_IMAGES } from '../constants/site'
 import { submitContactMessage } from '../services/donationService'
 
 const INITIAL_FORM = {
@@ -46,26 +45,44 @@ function ContactPage() {
 
   return (
     <div>
-      <section className="border-b border-[#eef3f0] bg-gradient-to-b from-white to-[#f8faf9] py-14 sm:py-18">
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <SectionHeading
-            tag="Contact Us"
-            title="Get In"
-            accent="Touch"
-            subtitle="Have questions about donating, volunteering, or CSR partnerships? Reach out to our team anytime."
-          />
+      {/* Header */}
+      <section className="border-b border-[#e8f0ec] bg-gradient-to-b from-white to-[#f8faf9] py-12 sm:py-16">
+        <div className="mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-10">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#1a9c68]">
+            Contact Us
+          </p>
+          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#101f1a] sm:text-4xl lg:text-5xl">
+            Talk to a Real Person{' '}
+            <span className="font-editorial font-semibold italic text-[#1a9c68]">
+              on Our Team
+            </span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#4d5c56]">
+            Whether you want to visit one of our centres, volunteer on weekends, request an 80G
+            receipt, or discuss a CSR partnership—we would love to hear from you.
+          </p>
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
-          {/* Contact Details */}
-          <div className="space-y-5 lg:col-span-5">
-            <div className="rounded-2xl border border-[#e2e8e5] bg-white p-6 shadow-sm">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e9f8f1] text-[#1a7a50]">
-                  <MapPin className="h-5 w-5" />
-                </div>
+      <section className="py-12 sm:py-16">
+        <div className="mx-auto grid w-full max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
+          {/* Contact Photo + Details */}
+          <div className="space-y-6 lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-[#dceae3] bg-white shadow-xs">
+              <img
+                src={SITE_IMAGES.contactCentre}
+                alt="NGO coordinators welcoming a parent and child at the community help desk"
+                className="aspect-[16/9] w-full object-cover"
+              />
+              <div className="px-5 py-3.5 text-xs leading-relaxed text-[#4d5c56]">
+                <strong className="text-[#101f1a]">Visit our centres:</strong> Drop by during
+                office hours to meet our coordinators and see our ongoing work.
+              </div>
+            </div>
+
+            <div className="divide-y divide-[#e8f0ec] rounded-2xl border border-[#e2e8e5] bg-white px-5 sm:px-6">
+              <div className="flex items-start gap-3.5 py-5">
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#1a9c68]" />
                 <div>
                   <h3 className="text-sm font-bold text-[#101f1a]">Location 1 (Head Centre)</h3>
                   <p className="mt-1 text-sm leading-relaxed text-[#4d5c56]">
@@ -73,13 +90,9 @@ function ContactPage() {
                   </p>
                 </div>
               </div>
-            </div>
 
-            <div className="rounded-2xl border border-[#e2e8e5] bg-white p-6 shadow-sm">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e9f8f1] text-[#1a7a50]">
-                  <MapPin className="h-5 w-5" />
-                </div>
+              <div className="flex items-start gap-3.5 py-5">
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#1a9c68]" />
                 <div>
                   <h3 className="text-sm font-bold text-[#101f1a]">
                     Location 2 (Old Age Care Home)
@@ -89,42 +102,36 @@ function ContactPage() {
                   </p>
                 </div>
               </div>
-            </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-              <div className="rounded-2xl border border-[#e2e8e5] bg-white p-5 shadow-sm">
-                <div className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 text-[#1a9c68]" />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#6b7c75]">
-                      Phone Number
-                    </p>
-                    <p className="text-sm font-bold text-[#101f1a]">{SITE_CONTACT.phone}</p>
-                  </div>
+              <div className="flex items-center gap-3.5 py-4">
+                <Phone className="h-5 w-5 shrink-0 text-[#1a9c68]" />
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#6b7c75]">
+                    Phone Number
+                  </p>
+                  <p className="text-sm font-bold text-[#101f1a]">{SITE_CONTACT.phone}</p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#e2e8e5] bg-white p-5 shadow-sm">
-                <div className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 text-[#1a9c68]" />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#6b7c75]">
-                      Email Address
-                    </p>
-                    <p className="text-sm font-bold text-[#101f1a]">{SITE_CONTACT.email}</p>
-                  </div>
+              <div className="flex items-center gap-3.5 py-4">
+                <Mail className="h-5 w-5 shrink-0 text-[#1a9c68]" />
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#6b7c75]">
+                    Email Address
+                  </p>
+                  <p className="break-all text-sm font-bold text-[#101f1a]">
+                    {SITE_CONTACT.email}
+                  </p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#e2e8e5] bg-white p-5 shadow-sm">
-                <div className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 text-[#1a9c68]" />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#6b7c75]">
-                      Office Hours
-                    </p>
-                    <p className="text-sm font-bold text-[#101f1a]">{SITE_CONTACT.hours}</p>
-                  </div>
+              <div className="flex items-center gap-3.5 py-4">
+                <Clock className="h-5 w-5 shrink-0 text-[#1a9c68]" />
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#6b7c75]">
+                    Office Hours
+                  </p>
+                  <p className="text-sm font-bold text-[#101f1a]">{SITE_CONTACT.hours}</p>
                 </div>
               </div>
             </div>
@@ -132,7 +139,7 @@ function ContactPage() {
 
           {/* Leave a Message Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#e2e8e5] border-t-4 border-t-[#3cc88f] bg-white p-7 shadow-md sm:p-9">
+            <div className="rounded-2xl border border-[#e2e8e5] border-t-4 border-t-[#3cc88f] bg-white p-6 shadow-lg shadow-emerald-950/5 sm:p-9">
               <h2 className="text-2xl font-extrabold text-[#101f1a]">Leave a Message</h2>
               <p className="mt-1 text-sm text-[#6b7c75]">
                 Write to us for volunteering, 80G receipt queries, or general support.
@@ -241,7 +248,7 @@ function ContactPage() {
                     </label>
                     <textarea
                       name="message"
-                      rows={4}
+                      rows={5}
                       value={form.message}
                       onChange={handleChange}
                       placeholder="How can we help you or collaborate together?"

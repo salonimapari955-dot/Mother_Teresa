@@ -20,16 +20,16 @@ function Footer() {
 
   return (
     <footer className="bg-[#0b3326] text-emerald-50">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div>
+      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-10">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4">
             <Link to="/" className="flex items-center gap-2.5 text-lg font-extrabold text-white">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3cc88f] text-[#0b3326]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#3cc88f] text-[#0b3326]">
                 <Heart className="h-5 w-5 fill-current" />
               </span>
               <span>{SITE_NAME}</span>
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-emerald-100/80">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-emerald-100/80">
               Creating equal opportunities for children, elderly citizens, and underserved families
               through education, food drives, healthcare, and community support.
             </p>
@@ -39,8 +39,8 @@ function Footer() {
             </div>
           </div>
 
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#3cc88f]">
+          <div className="lg:col-span-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#3cc88f]">
               Quick Links
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -65,8 +65,8 @@ function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#3cc88f]">
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#3cc88f]">
               Our Programs
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -83,8 +83,8 @@ function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#3cc88f]">
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#3cc88f]">
               Newsletter
             </h3>
             <p className="mt-4 text-xs leading-relaxed text-emerald-100/80">
@@ -124,8 +124,8 @@ function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-emerald-800/80 pt-6 text-xs text-emerald-100/75 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-4">
+        <div className="mt-10 flex flex-col gap-4 border-t border-emerald-800/80 pt-6 text-xs text-emerald-100/75 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="inline-flex items-center gap-1.5">
               <Phone className="h-3.5 w-3.5 text-[#3cc88f]" />
               {SITE_CONTACT.phone}

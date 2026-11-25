@@ -29,7 +29,7 @@ function formatINR(value) {
   return `₹${Number(value).toLocaleString('en-IN')}`
 }
 
-function DonationForm({ initialCause = 'Where Needed Most' }) {
+function DonationForm({ initialCause = 'Where Needed Most', onAmountChange }) {
   const validInitialCause = DONATION_CAUSES.includes(initialCause)
     ? initialCause
     : 'Where Needed Most'
@@ -52,17 +52,26 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
   const parsedCustom = Number.parseInt(customAmount, 10)
   const activeAmount = selectedPreset ?? (parsedCustom > 0 ? parsedCustom : 0)
 
+  const notifyAmount = (nextAmount) => {
+    if (onAmountChange) onAmountChange(nextAmount)
+  }
+
   const handleSelectPreset = (amount) => {
     setSelectedPreset(amount)
     setCustomAmount('')
     setError('')
+    notifyAmount(amount)
   }
 
   const handleCustomAmountChange = (e) => {
     const val = e.target.value
     setCustomAmount(val)
-    if (Number.parseInt(val, 10) > 0) {
+    const parsed = Number.parseInt(val, 10)
+    if (parsed > 0) {
       setSelectedPreset(null)
+      notifyAmount(parsed)
+    } else {
+      notifyAmount(0)
     }
     setError('')
   }
@@ -124,18 +133,19 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
     setError('')
     setReceipt(null)
     setStep('form')
+    notifyAmount(0)
   }
 
   if (step === 'checkout') {
     return (
       <div
         id="donate-form-card"
-        className="rounded-2xl border border-[#e2e8e5] border-t-4 border-t-[#3cc88f] bg-white p-6 shadow-xl shadow-emerald-950/5 sm:p-7"
+        className="rounded-2xl border border-[#e2e8e5] border-t-4 border-t-[#3cc88f] bg-white p-5 shadow-xl shadow-emerald-950/5 sm:p-7"
       >
-        <div className="flex items-center justify-between border-b border-[#eef3f0] pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#eef3f0] pb-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#1a9c68]">
-              Step 2 of 2 • Secure Checkout
+              Step 2 of 2 &bull; Secure Checkout
             </p>
             <h3 className="mt-1 text-xl font-extrabold text-[#101f1a]">
               Confirm Your Contribution
@@ -152,18 +162,18 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
         </div>
 
         <div className="mt-5 space-y-2.5 rounded-xl border border-[#d9ece3] bg-[#f0faf6] p-4 text-sm">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[#4d5c56]">Donation Amount</span>
             <span className="text-lg font-extrabold text-[#155738]">
               {formatINR(activeAmount)}
               {isMonthly ? '/month' : ' (One-Time)'}
             </span>
           </div>
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-[#4d5c56]">Preferred Cause</span>
             <span className="font-semibold text-[#101f1a]">{cause}</span>
           </div>
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-[#4d5c56]">Donor</span>
             <span className="font-semibold text-[#101f1a]">
               {fullName} ({mobile})
@@ -191,10 +201,10 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
                   }`}
                 >
                   <span className="flex items-center gap-3">
-                    <Icon className="h-4 w-4 text-[#1a9c68]" />
-                    {method.label}
+                    <Icon className="h-4 w-4 shrink-0 text-[#1a9c68]" />
+                    <span>{method.label}</span>
                   </span>
-                  {selected && <CheckCircle2 className="h-4 w-4 text-[#1a9c68]" />}
+                  {selected && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1a9c68]" />}
                 </button>
               )
             })}
@@ -211,9 +221,9 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
           {isMonthly ? '/mo' : ''} Securely
         </button>
 
-        <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#7d8c86]">
-          <Lock className="h-3.5 w-3.5 text-[#1a9c68]" />
-          Secured by Razorpay-ready Gateway &nbsp;|&nbsp; 80G tax receipt provided
+        <p className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-center text-xs text-[#7d8c86]">
+          <Lock className="h-3.5 w-3.5 shrink-0 text-[#1a9c68]" />
+          <span>Secured Payment Gateway | 80G tax receipt provided</span>
         </p>
       </div>
     )
@@ -223,7 +233,7 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
     return (
       <div
         id="donate-form-card"
-        className="rounded-2xl border border-[#b8e8d0] border-t-4 border-t-[#1a9c68] bg-white p-6 shadow-xl shadow-emerald-950/5 sm:p-8"
+        className="rounded-2xl border border-[#b8e8d0] border-t-4 border-t-[#1a9c68] bg-white p-5 shadow-xl shadow-emerald-950/5 sm:p-8"
       >
         <div className="text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#e9f8f1] text-[#1a9c68]">
@@ -237,43 +247,47 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
           </p>
         </div>
 
-        <div className="mt-6 space-y-2.5 rounded-xl border border-[#e2e8e5] bg-[#f9fcfb] p-5 text-sm">
-          <div className="flex justify-between">
+        <div className="mt-6 space-y-2.5 rounded-xl border border-[#e2e8e5] bg-[#f9fcfb] p-4 text-sm sm:p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[#6b7c75]">Transaction ID</span>
-            <span className="font-mono font-bold text-[#101f1a]">{receipt.transactionId}</span>
+            <span className="font-mono text-xs font-bold text-[#101f1a] sm:text-sm">
+              {receipt.transactionId}
+            </span>
           </div>
-          <div className="flex justify-between">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[#6b7c75]">80G Receipt No.</span>
-            <span className="font-mono font-semibold text-[#155738]">{receipt.receiptNumber}</span>
+            <span className="font-mono text-xs font-semibold text-[#155738] sm:text-sm">
+              {receipt.receiptNumber}
+            </span>
           </div>
-          <div className="flex justify-between">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[#6b7c75]">Amount</span>
             <span className="font-extrabold text-[#1a7a50]">
               {formatINR(receipt.amount)}
               {receipt.isMonthly ? '/month (Monthly Plan)' : ' (One-Time)'}
             </span>
           </div>
-          <div className="flex justify-between">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[#6b7c75]">Cause</span>
             <span className="font-semibold text-[#101f1a]">{receipt.cause}</span>
           </div>
-          <div className="flex justify-between">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[#6b7c75]">Payment Mode</span>
             <span className="font-semibold text-[#101f1a]">{receipt.paymentMethod}</span>
           </div>
-          <div className="flex justify-between">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[#6b7c75]">Donor</span>
             <span className="font-semibold text-[#101f1a]">{receipt.fullName}</span>
           </div>
           {receipt.pan && (
-            <div className="flex justify-between">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="text-[#6b7c75]">PAN (80G)</span>
               <span className="font-mono font-semibold text-[#101f1a]">{receipt.pan}</span>
             </div>
           )}
         </div>
 
-        <p className="mt-4 text-center text-xs text-[#6b7c75]">
+        <p className="mt-4 break-words text-center text-xs text-[#6b7c75]">
           A confirmation copy is ready for <strong>{receipt.email}</strong>.
         </p>
 
@@ -291,7 +305,7 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
   return (
     <div
       id="donate-form-card"
-      className="rounded-2xl border border-[#e2e8e5] border-t-4 border-t-[#3cc88f] bg-white p-6 shadow-xl shadow-emerald-950/5 sm:p-7"
+      className="rounded-2xl border border-[#e2e8e5] border-t-4 border-t-[#3cc88f] bg-white p-5 shadow-xl shadow-emerald-950/5 sm:p-7"
     >
       <h3 className="text-xl font-extrabold text-[#101f1a]">Make a Donation</h3>
       <p className="mt-1 text-xs text-[#7d8c86]">Support our work — choose your amount</p>
@@ -307,7 +321,6 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
       )}
 
       <form onSubmit={handleContinueToCheckout} className="mt-5">
-        {/* Amount Grid Header */}
         <div className="mb-2.5 flex items-baseline justify-between gap-2">
           <span className="text-xs font-bold uppercase tracking-wider text-[#6b7c75]">
             Choose an amount
@@ -315,8 +328,7 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
           <span className="text-[11px] text-[#8d9a94]">One-time or monthly</span>
         </div>
 
-        {/* 3-Column Amount Grid */}
-        <div className="grid grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
           {DONATION_PRESET_AMOUNTS.map((item) => {
             const isSelected = selectedPreset === item.amount
             return (
@@ -327,7 +339,7 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
                 <button
                   type="button"
                   onClick={() => handleSelectPreset(item.amount)}
-                  className={`relative flex h-14 w-full items-center justify-center rounded-xl border text-lg font-extrabold tracking-tight transition sm:text-xl ${
+                  className={`relative flex h-13 w-full items-center justify-center rounded-xl border text-base font-extrabold tracking-tight transition sm:h-14 sm:text-xl ${
                     isSelected
                       ? 'border-[#1a7a50] bg-gradient-to-br from-[#3cc88f] to-[#1a7a50] text-white shadow-md shadow-emerald-900/20'
                       : item.popular
@@ -337,7 +349,7 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
                 >
                   {item.popular && (
                     <span
-                      className={`absolute -top-2.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold shadow-sm ${
+                      className={`absolute -top-2.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-0.5 whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold shadow-xs sm:gap-1 sm:px-2 sm:text-[10px] ${
                         isSelected
                           ? 'bg-[#0b3326] text-[#3cc88f]'
                           : 'bg-[#1a9c68] text-white'
@@ -348,7 +360,7 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
                     </span>
                   )}
                   <span
-                    className={`mr-0.5 text-sm font-semibold ${
+                    className={`mr-0.5 text-xs font-semibold sm:text-sm ${
                       isSelected ? 'text-white/80' : 'text-[#8e9b95]'
                     }`}
                   >
@@ -356,7 +368,7 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
                   </span>
                   {item.amount.toLocaleString('en-IN')}
                   {isSelected && (
-                    <Check className="absolute right-2 top-1.5 h-3 w-3 text-white/90" />
+                    <Check className="absolute right-1.5 top-1.5 h-3 w-3 text-white/90 sm:right-2" />
                   )}
                 </button>
               </div>
@@ -365,11 +377,10 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
         </div>
 
         <p className="mt-2.5 flex items-center gap-1.5 text-xs text-[#6b7c75]">
-          <Heart className="h-3.5 w-3.5 fill-[#1a9c68] text-[#1a9c68]" />
+          <Heart className="h-3.5 w-3.5 shrink-0 fill-[#1a9c68] text-[#1a9c68]" />
           <span>₹250 is the amount most of our donors choose.</span>
         </p>
 
-        {/* Custom Amount */}
         <div className="mt-4">
           <label
             htmlFor="custom-amt"
@@ -392,7 +403,6 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
           />
         </div>
 
-        {/* Live Total Pill */}
         {activeAmount > 0 && (
           <div className="mt-3.5 rounded-xl border border-[#b8e8d0] bg-[#f0faf6] px-4 py-2.5 text-center text-sm text-[#155738]">
             You are donating:{' '}
@@ -403,7 +413,6 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
           </div>
         )}
 
-        {/* Preferred Cause */}
         <div className="mt-4">
           <label
             htmlFor="donate-cause"
@@ -425,58 +434,56 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
           </select>
         </div>
 
-        {/* Full Name */}
-        <div className="mt-3.5">
-          <label htmlFor="donor-name" className="mb-1.5 block text-xs font-bold text-[#16241f]">
-            Full Name *
-          </label>
-          <input
-            id="donor-name"
-            type="text"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            placeholder="Your full name"
-            required
-            className="w-full rounded-xl border border-[#dce4e0] px-3.5 py-2.5 text-sm text-[#101f1a] focus:border-[#3cc88f] focus:outline-none"
-          />
+        <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <label htmlFor="donor-name" className="mb-1.5 block text-xs font-bold text-[#16241f]">
+              Full Name *
+            </label>
+            <input
+              id="donor-name"
+              type="text"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              placeholder="Your full name"
+              required
+              className="w-full rounded-xl border border-[#dce4e0] px-3.5 py-2.5 text-sm text-[#101f1a] focus:border-[#3cc88f] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="donor-mobile"
+              className="mb-1.5 block text-xs font-bold text-[#16241f]"
+            >
+              Mobile Number *
+            </label>
+            <input
+              id="donor-mobile"
+              type="tel"
+              value={mobile}
+              onChange={(e) => setMobile(e.target.value)}
+              placeholder="10-digit mobile number"
+              required
+              className="w-full rounded-xl border border-[#dce4e0] px-3.5 py-2.5 text-sm text-[#101f1a] focus:border-[#3cc88f] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="donor-email" className="mb-1.5 block text-xs font-bold text-[#16241f]">
+              Email Address *
+            </label>
+            <input
+              id="donor-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your@email.com"
+              required
+              className="w-full rounded-xl border border-[#dce4e0] px-3.5 py-2.5 text-sm text-[#101f1a] focus:border-[#3cc88f] focus:outline-none"
+            />
+          </div>
         </div>
 
-        {/* Mobile Number */}
-        <div className="mt-3.5">
-          <label
-            htmlFor="donor-mobile"
-            className="mb-1.5 block text-xs font-bold text-[#16241f]"
-          >
-            Mobile Number *
-          </label>
-          <input
-            id="donor-mobile"
-            type="tel"
-            value={mobile}
-            onChange={(e) => setMobile(e.target.value)}
-            placeholder="10-digit mobile number"
-            required
-            className="w-full rounded-xl border border-[#dce4e0] px-3.5 py-2.5 text-sm text-[#101f1a] focus:border-[#3cc88f] focus:outline-none"
-          />
-        </div>
-
-        {/* Email */}
-        <div className="mt-3.5">
-          <label htmlFor="donor-email" className="mb-1.5 block text-xs font-bold text-[#16241f]">
-            Email Address *
-          </label>
-          <input
-            id="donor-email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="your@email.com"
-            required
-            className="w-full rounded-xl border border-[#dce4e0] px-3.5 py-2.5 text-sm text-[#101f1a] focus:border-[#3cc88f] focus:outline-none"
-          />
-        </div>
-
-        {/* PAN */}
         <div className="mt-3.5">
           <label htmlFor="donor-pan" className="mb-1.5 block text-xs font-bold text-[#16241f]">
             PAN Card Number{' '}
@@ -491,13 +498,12 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
             maxLength={10}
             className="w-full rounded-xl border border-[#dce4e0] px-3.5 py-2.5 text-sm uppercase text-[#101f1a] focus:border-[#3cc88f] focus:outline-none"
           />
-          <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-[#7d8c86]">
-            <Info className="h-3.5 w-3.5 shrink-0 text-[#1a9c68]" />
-            You can share this later to get your tax exemption receipt
+          <p className="mt-1.5 flex items-start gap-1.5 text-[11px] text-[#7d8c86]">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1a9c68]" />
+            <span>You can share this later to get your tax exemption receipt</span>
           </p>
         </div>
 
-        {/* Monthly Toggle */}
         <div className="mt-4 rounded-xl border border-[#b8e8d0] bg-[#f0faf6] px-3.5 py-3">
           <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#155738]">
             <input
@@ -527,9 +533,9 @@ function DonationForm({ initialCause = 'Where Needed Most' }) {
         </button>
       </form>
 
-      <p className="mt-3.5 flex items-center justify-center gap-1.5 text-xs text-[#7d8c86]">
-        <Lock className="h-3.5 w-3.5 text-[#1a9c68]" />
-        Secured Payment Gateway &nbsp;|&nbsp; 80G tax receipt provided
+      <p className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5 text-center text-xs text-[#7d8c86]">
+        <Lock className="h-3.5 w-3.5 shrink-0 text-[#1a9c68]" />
+        <span>Secured Payment Gateway | 80G tax receipt provided</span>
       </p>
     </div>
   )

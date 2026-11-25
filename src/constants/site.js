@@ -1,7 +1,33 @@
+import heroEducationImg from '../assets/images/hero-education.jpg'
+import foodDriveImg from '../assets/images/food-drive.jpg'
+import elderCareImg from '../assets/images/elder-care.jpg'
+import medicalCampImg from '../assets/images/medical-camp.jpg'
+import volunteersCommunityImg from '../assets/images/volunteers-community.jpg'
+import storyMentoringImg from '../assets/images/story-mentoring.jpg'
+import skillWorkshopImg from '../assets/images/skill-workshop.jpg'
+import schoolKitsImg from '../assets/images/school-kits.jpg'
+import donateImpactImg from '../assets/images/donate-impact.jpg'
+import elderCelebrationImg from '../assets/images/elder-celebration.jpg'
+import contactCentreImg from '../assets/images/contact-centre.jpg'
+
 export const SITE_NAME = 'Will Donation NGO'
 export const SITE_SHORT_NAME = 'Will Donation'
 export const SITE_TAGLINE =
-  'Working towards equal opportunities by empowering children, families, and communities through education, nutrition, healthcare, and elder care.'
+  'Working alongside communities to bring structured education, warm meals, dignified elder care, and accessible healthcare to families who need a fair chance.'
+
+export const SITE_IMAGES = {
+  heroEducation: heroEducationImg,
+  foodDrive: foodDriveImg,
+  elderCare: elderCareImg,
+  medicalCamp: medicalCampImg,
+  volunteersCommunity: volunteersCommunityImg,
+  storyMentoring: storyMentoringImg,
+  skillWorkshop: skillWorkshopImg,
+  schoolKits: schoolKitsImg,
+  donateImpact: donateImpactImg,
+  elderCelebration: elderCelebrationImg,
+  contactCentre: contactCentreImg,
+}
 
 export const SITE_CONTACT = {
   email: 'contact@willdonationngo.org',
@@ -38,6 +64,15 @@ export const DONATION_PRESET_AMOUNTS = [
 ]
 
 export const MONTHLY_SUPPORTED_AMOUNTS = [300, 500, 1000, 2000, 4500]
+
+export const DONATION_IMPACT_NOTES = [
+  { min: 4500, text: 'Supports a child’s structured learning, books, and mentorship for an entire quarter.' },
+  { min: 2000, text: 'Provides essential ration kits and medical screening support for two vulnerable families.' },
+  { min: 1000, text: 'Covers monthly school notebooks, learning supplies, and mentoring for a student.' },
+  { min: 500, text: 'Helps fund warm community meals and senior citizen care supplies for a week.' },
+  { min: 250, text: 'Provides freshly cooked nutritious meals for 5 children and community members.' },
+  { min: 1, text: 'Every contribution adds up directly toward meals, notebooks, and essential care.' },
+]
 
 export const DONATION_BENEFITS = [
   'Student Education & Learning Support',
@@ -116,6 +151,9 @@ export const NGO_PROGRAMS = [
     title: 'Student Education Support',
     category: 'Student Education Support',
     subtitle: 'Structured Academic & Learning Centres',
+    image: schoolKitsImg,
+    imageAlt: 'Happy schoolchildren holding new backpacks and notebooks in a sunlit courtyard',
+    impactMetric: '1,200+ students mentored weekly',
     description:
       'Daily academic lectures, learning assessments, mentorship, school kits, and skill exposure for underserved children from primary grades through Standard 12th.',
     highlights: [
@@ -129,6 +167,9 @@ export const NGO_PROGRAMS = [
     title: 'Food Drive Initiatives',
     category: 'Food Drive Initiatives',
     subtitle: 'Nutritious Meals & Hunger Care',
+    image: foodDriveImg,
+    imageAlt: 'Volunteers serving freshly cooked meals during a community food drive',
+    impactMetric: '45,000+ warm meals served',
     description:
       'Organized weekly and community food drives delivering freshly cooked nutritious meals and dry ration kits to daily-wage families and vulnerable households.',
     highlights: [
@@ -142,6 +183,9 @@ export const NGO_PROGRAMS = [
     title: 'Old Age Care Support',
     category: 'Old Age Care Support',
     subtitle: 'Dignity & Companionship for Seniors',
+    image: elderCareImg,
+    imageAlt: 'Elderly residents smiling and talking with a volunteer in a sunlit courtyard',
+    impactMetric: '120+ senior citizens cared for daily',
     description:
       'Safe shelter, daily meals, routine health checkups, emotional companionship, and recreational activities for abandoned and elderly citizens.',
     highlights: [
@@ -155,6 +199,9 @@ export const NGO_PROGRAMS = [
     title: 'Medical & Healthcare Support',
     category: 'Medical & Healthcare Support',
     subtitle: 'Preventive Camps & Essential Medical Aid',
+    image: medicalCampImg,
+    imageAlt: 'Doctor conducting a checkup at an outdoor community medical camp',
+    impactMetric: '85+ health camps organized',
     description:
       'Medical equipment support, preventive health screening camps, essential medicines, and emergency healthcare assistance for low-income communities.',
     highlights: [
@@ -167,9 +214,12 @@ export const NGO_PROGRAMS = [
     id: 'community-welfare',
     title: 'Community Welfare & Skill Development',
     category: 'Community Welfare',
-    subtitle: 'Self-Reliance & Collection Drives',
+    subtitle: 'Self-Reliance & Vocational Training',
+    image: skillWorkshopImg,
+    imageAlt: 'Women learning tailoring and sewing skills together in a sunlit workshop',
+    impactMetric: '300+ active grassroots volunteers',
     description:
-      'Vocational training, clothing and winter collection drives, and grassroots empowerment programs that help families achieve long-term self-reliance.',
+      'Vocational training, tailoring workshops, clothing and winter collection drives, and grassroots empowerment programs that help families achieve long-term self-reliance.',
     highlights: [
       'Youth & women vocational skill workshops',
       'Seasonal clothing & blanket collection drives',
@@ -180,7 +230,7 @@ export const NGO_PROGRAMS = [
 
 export const IMPACT_STATS = [
   { value: '12,500+', label: 'Lives Impacted' },
-  { value: '45,000+', label: 'Nutritious Meals Served' },
-  { value: '1,200+', label: 'Students Supported' },
-  { value: '12A & 80G', label: 'Tax Exemption Certified' },
+  { value: '45,000+', label: 'Meals Served' },
+  { value: '1,200+', label: 'Students Mentored' },
+  { value: '12A & 80G', label: 'Certified NGO' },
 ]
