@@ -30,20 +30,20 @@ export const SITE_IMAGES = {
 }
 
 export const SITE_CONTACT = {
-  email: 'contact@willdonationngo.org',
-  phone: '+91 98765 43210',
-  addressPrimary: '12, Seva Sadan Marg, Community Welfare Hub, Mumbai, Maharashtra 400001',
-  addressSecondary: 'Old Age Care Centre, Shanti Niketan Lane, Thane West, Maharashtra 400601',
+  email: 'email@example.com',
+  phone: '+91 00000 00000',
+  addressPrimary: '123 Example Street, Sample Nagar, City, State 000000',
+  addressSecondary: '456 Sample Care Lane, Example Locality, City, State 000000',
   hours: 'Mon – Sat, 9:30 AM – 6:30 PM IST',
 }
 
 export const UPI_DETAILS = {
-  upiId: 'willdonationngo@upi',
+  upiId: 'example@upi',
   payeeName: 'Will Donation NGO',
-  bankName: 'State Bank of India',
-  accountName: 'Will Donation NGO Trust',
-  accountNumber: '0000 1234 5678 9012',
-  ifscCode: 'SBIN0000123',
+  bankName: 'Example Bank Name',
+  accountName: 'Will Donation NGO (Placeholder)',
+  accountNumber: '0000 0000 0000 0000',
+  ifscCode: 'EXMP0000000',
 }
 
 export const NAV_LINKS = [
