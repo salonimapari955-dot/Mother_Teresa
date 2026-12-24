@@ -1,6 +1,14 @@
 import { Link } from 'react-router-dom'
-import { Clock, Heart, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
-import { NAV_LINKS, NGO_PROGRAMS, SITE_CONTACT, SITE_NAME } from '../../constants/site'
+import { Clock, ExternalLink, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
+import {
+  GMB_MAPS_URL,
+  NAV_LINKS,
+  NGO_PROGRAMS,
+  SITE_CONTACT,
+  SITE_IMAGES,
+  SITE_NAME,
+  TRUST_NAME,
+} from '../../constants/site'
 
 function Footer() {
   return (
@@ -8,19 +16,20 @@ function Footer() {
       <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link to="/" className="flex items-center gap-2.5 text-lg font-extrabold text-white">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#3cc88f] text-[#0b3326]">
-                <Heart className="h-5 w-5 fill-current" />
-              </span>
-              <span>{SITE_NAME}</span>
+            <Link to="/" className="inline-block">
+              <img
+                src={SITE_IMAGES.footerLogo}
+                alt={SITE_NAME}
+                className="h-9 w-auto object-contain"
+              />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-emerald-100/80">
-              Creating equal opportunities for children, elderly citizens, and underserved families
-              through education, food drives, healthcare, and community support.
+              An initiative of {TRUST_NAME} (Est. 1996) in Virar, near Mumbai—providing dignified
+              shelter, 24/7 nursing, palliative, and psychiatric care for senior citizens.
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-900/50 px-3 py-1 text-xs font-semibold text-[#3cc88f]">
               <ShieldCheck className="h-4 w-4" />
-              12A &amp; 80G Certified
+              Part of Tata CSR Hub (TISS)
             </div>
           </div>
 
@@ -52,7 +61,7 @@ function Footer() {
 
           <div className="lg:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#3cc88f]">
-              Our Programs
+              Care Verticals
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {NGO_PROGRAMS.map((program) => (
@@ -70,7 +79,7 @@ function Footer() {
 
           <div className="lg:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#3cc88f]">
-              Get In Touch
+              Virar Campus &amp; Contact
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-emerald-100/85">
               <li className="flex items-start gap-2.5">
@@ -79,7 +88,7 @@ function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#3cc88f]" />
-                <span>{SITE_CONTACT.phone}</span>
+                <span>{SITE_CONTACT.phoneLines}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-[#3cc88f]" />
@@ -90,14 +99,23 @@ function Footer() {
                 <span>{SITE_CONTACT.hours}</span>
               </li>
             </ul>
+            <a
+              href={GMB_MAPS_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#3cc88f] hover:underline"
+            >
+              View Virar Campus on Google Maps
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-emerald-800/80 pt-6 text-xs text-emerald-100/75 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {new Date().getFullYear()} {SITE_NAME}. All Rights Reserved.
+            &copy; {new Date().getFullYear()} {SITE_NAME} &bull; {TRUST_NAME}. All Rights Reserved.
           </p>
-          <p>12A &amp; 80G Tax Exempt Non-Profit Trust</p>
+          <p>Virar West, Palghar &bull; Borivali West, Mumbai</p>
         </div>
       </div>
     </footer>

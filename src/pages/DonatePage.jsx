@@ -7,9 +7,11 @@ import {
   DONATION_BENEFITS,
   DONATION_FAQS,
   DONATION_PROCESS_STEPS,
+  DONATION_SPONSORSHIPS,
   SITE_CONTACT,
   SITE_IMAGES,
   SITE_NAME,
+  TRUST_NAME,
 } from '../constants/site'
 
 function DonatePage() {
@@ -32,20 +34,20 @@ function DonatePage() {
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#d9ece3] bg-white px-4 py-1.5 text-xs font-semibold text-[#155738] shadow-xs">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#1a9c68]" />
-              <span>12A &amp; 80G Certified &bull; {SITE_NAME}</span>
+              <span>{TRUST_NAME} &bull; Virar West, Mumbai</span>
             </span>
 
             <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-[#101f1a] sm:text-4xl lg:text-5xl">
-              Small Contributions.{' '}
+              Give With Love.{' '}
               <span className="font-editorial font-semibold italic text-[#1a9c68]">
-                Big Changes.
+                Bring Comfort
               </span>{' '}
-              Real Impact.
+              to Our Elders.
             </h1>
 
             <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4d5c56]">
-              Your contribution directly funds student education, nutritious food drives, senior
-              citizen care, and essential medical assistance for communities in need.
+              Your support directly provides daily nutritious meals, medicines, 24/7 nursing care,
+              and a safe home for 100+ elderly, bedridden, and homeless residents at {SITE_NAME}.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
@@ -58,7 +60,7 @@ function DonatePage() {
                 <ArrowDown className="h-4 w-4" />
               </button>
               <span className="text-center text-xs font-medium text-[#7d8c86] sm:text-left">
-                Instant UPI QR &bull; Zero gateway fee &bull; 80G eligible
+                Instant UPI QR &bull; Sponsor groceries, medicines or birthdays
               </span>
             </div>
           </div>
@@ -66,13 +68,13 @@ function DonatePage() {
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#dceae3] bg-white shadow-md">
               <img
-                src={SITE_IMAGES.donateImpact}
-                alt="Smiling schoolchildren writing in notebooks at morning study desk"
-                className="aspect-[16/9] w-full object-cover"
+                src={SITE_IMAGES.servicesCelebration}
+                alt="Elderly residents and nursing staff celebrating a birthday at Mother Teresa Home"
+                className="aspect-[16/10] w-full object-cover"
               />
               <div className="flex items-center justify-between px-4 py-3 text-xs">
-                <span className="font-bold text-[#101f1a]">Every rupee counts on the ground</span>
-                <span className="font-semibold text-[#1a9c68]">80G Eligible</span>
+                <span className="font-bold text-[#101f1a]">Caring for 100+ elders daily</span>
+                <span className="font-semibold text-[#1a9c68]">Virar West Campus</span>
               </div>
             </div>
           </div>
@@ -85,32 +87,48 @@ function DonatePage() {
         className="border-b border-[#eaefec] bg-[#f8faf9] py-12 sm:py-16"
       >
         <div className="mx-auto grid w-full max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
-          {/* Left: Story, Live Impact & Checklist */}
+          {/* Left: Sponsorship Options & Checklist */}
           <div className="lg:col-span-6">
             <p className="text-xs font-bold uppercase tracking-widest text-[#1a9c68]">
-              Make a Difference
+              Ways to Contribute
             </p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#101f1a] sm:text-3xl lg:text-4xl">
-              Your Support Can{' '}
+              Your Kindness Supports{' '}
               <span className="font-editorial font-semibold italic text-[#1a9c68]">
-                Create Real Change
+                Every Elder&apos;s Care
               </span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#4d5c56] sm:text-base">
-              Your support helps {SITE_NAME} provide essential support, care, and opportunities to
-              children, families, and communities in need.
+              Contribute any amount by scanning the QR code, or sponsor one of our recurring monthly
+              needs at the Virar ashram:
             </p>
+
+            {/* Real Sponsorship Needs from motherteresahome.org */}
+            <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
+              {DONATION_SPONSORSHIPS.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-xl border border-[#dceae3] bg-white p-4 shadow-2xs"
+                >
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#1a9c68]">
+                    {item.cost}
+                  </p>
+                  <h3 className="mt-1 text-sm font-extrabold text-[#101f1a]">{item.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#4d5c56]">{item.detail}</p>
+                </div>
+              ))}
+            </div>
 
             {/* Field Snapshot + Checklist */}
             <div className="mt-6 overflow-hidden rounded-2xl border border-[#e2e8e5] bg-white">
               <img
-                src={SITE_IMAGES.foodDrive}
-                alt="Volunteers serving nutritious warm meals at food drive"
+                src={SITE_IMAGES.elderPortrait}
+                alt="Senior resident cared for at Mother Teresa Home for Elders"
                 className="aspect-[16/10] w-full object-cover"
               />
               <div className="p-5 sm:p-6">
                 <h3 className="text-sm font-bold text-[#101f1a]">
-                  Your Donation Can Support:
+                  Your Donation Helps Fund:
                 </h3>
                 <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
                   {DONATION_BENEFITS.map((benefit) => (
@@ -151,7 +169,7 @@ function DonatePage() {
               What Happens After You Donate?
             </h2>
             <p className="mt-3 text-sm text-[#4d5c56] sm:text-base">
-              A simple, transparent journey from your contribution to real impact on the ground.
+              A simple, direct process from scanning the QR code to supporting our elders in Virar.
             </p>
           </div>
 
@@ -183,19 +201,20 @@ function DonatePage() {
               </span>
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#4d5c56] sm:text-base">
-              Everything you need to know about scanning to donate, 80G tax exemption receipts,
-              and how your contribution supports our on-ground programs.
+              Everything you need to know about supporting {SITE_NAME}, visiting our Virar campus,
+              and sponsoring groceries, medicines, or elder care.
             </p>
 
             <div className="mt-6 rounded-2xl border border-[#d9ece3] bg-white p-5 shadow-xs sm:p-6">
               <p className="text-sm font-bold text-[#101f1a]">Still have a question?</p>
               <p className="mt-1 text-xs leading-relaxed text-[#4d5c56]">
-                Reach out to our team for receipt queries, bank transfers, or CSR partnerships.
+                Reach out to our Virar or Borivali office for visits, admissions, or donation
+                receipts.
               </p>
               <div className="mt-4 space-y-2 text-xs font-semibold text-[#155738]">
                 <p className="flex items-center gap-2">
                   <Phone className="h-3.5 w-3.5 shrink-0 text-[#1a9c68]" />
-                  <span>{SITE_CONTACT.phone}</span>
+                  <span>{SITE_CONTACT.phoneLines}</span>
                 </p>
                 <p className="flex items-center gap-2">
                   <Mail className="h-3.5 w-3.5 shrink-0 text-[#1a9c68]" />

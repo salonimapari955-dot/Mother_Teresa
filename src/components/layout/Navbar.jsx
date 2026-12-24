@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Heart, Menu, X } from 'lucide-react'
-import { NAV_LINKS, SITE_NAME } from '../../constants/site'
+import { NAV_LINKS, SITE_IMAGES, SITE_NAME } from '../../constants/site'
 
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -13,15 +13,13 @@ function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#e8f0ec] bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-10">
-        <Link
-          to="/"
-          className="flex items-center gap-2.5 text-base font-extrabold tracking-tight text-[#101f1a] sm:text-lg"
-        >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#3cc88f] to-[#1a7a50] text-white shadow-xs">
-            <Heart className="h-5 w-5 fill-current" />
-          </span>
-          <span>{SITE_NAME}</span>
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-10">
+        <Link to="/" className="flex items-center">
+          <img
+            src={SITE_IMAGES.logo}
+            alt={SITE_NAME}
+            className="h-10 w-auto object-contain sm:h-11"
+          />
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">

@@ -8,7 +8,10 @@ function buildUpiUri(cause) {
     pa: UPI_DETAILS.upiId,
     pn: UPI_DETAILS.payeeName,
     cu: 'INR',
-    tn: cause && cause !== 'Where Needed Most' ? `Donation - ${cause}` : 'NGO Donation',
+    tn:
+      cause && cause !== 'Where Needed Most'
+        ? `Donation - ${cause}`
+        : 'Mother Teresa Home Donation',
   })
 
   return `upi://pay?${params.toString()}`
@@ -87,7 +90,7 @@ function ScanToDonateCard({ initialCause = 'Where Needed Most' }) {
         <div className="mt-4 flex w-full max-w-sm items-center justify-between gap-2 rounded-xl border border-[#cce3d8] bg-white px-3.5 py-2.5">
           <div className="min-w-0 text-left">
             <p className="text-[10px] font-bold uppercase tracking-wider text-[#6b7c75]">
-              UPI ID
+              UPI ID (Placeholder)
             </p>
             <p className="truncate font-mono text-xs font-bold text-[#101f1a] sm:text-sm">
               {UPI_DETAILS.upiId}
@@ -112,7 +115,6 @@ function ScanToDonateCard({ initialCause = 'Where Needed Most' }) {
           </button>
         </div>
 
-        {/* Mobile Direct Open in UPI App link */}
         <a
           href={upiUri}
           className="mt-3 inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3cc88f] to-[#1a7a50] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-95 sm:hidden"
@@ -158,14 +160,13 @@ function ScanToDonateCard({ initialCause = 'Where Needed Most' }) {
         )}
       </div>
 
-      {/* 80G Receipt Instruction */}
+      {/* Receipt & Acknowledgement */}
       <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#d9ece3] bg-[#f0faf6] p-3.5 text-xs leading-relaxed text-[#155738]">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1a9c68]" />
         <p>
-          <strong>Need an 80G tax receipt?</strong> Share your payment screenshot along with your
-          name and PAN number at{' '}
-          <strong className="break-all">{SITE_CONTACT.email}</strong> or{' '}
-          <strong>{SITE_CONTACT.phone}</strong>.
+          <strong>After donating via QR:</strong> Please share your payment screenshot and details
+          at <strong className="break-all">{SITE_CONTACT.email}</strong> or{' '}
+          <strong>{SITE_CONTACT.phonePrimary}</strong> to receive your acknowledgement receipt.
         </p>
       </div>
     </div>

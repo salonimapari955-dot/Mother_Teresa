@@ -1,59 +1,66 @@
 import { Link } from 'react-router-dom'
-import { CheckCircle2, Heart, ShieldCheck } from 'lucide-react'
-import { IMPACT_STATS, SITE_IMAGES, SITE_NAME } from '../constants/site'
+import { Award, CheckCircle2, Heart, ShieldCheck } from 'lucide-react'
+import {
+  CERTIFICATIONS_LIST,
+  IMPACT_STATS,
+  LEADERSHIP_TEAM,
+  SITE_IMAGES,
+  SITE_NAME,
+  TRUST_NAME,
+} from '../constants/site'
 
-const PILLARS = [
+const HIGHLIGHTS = [
   {
-    label: '01 / Mission',
-    title: 'Practical, consistent care',
+    label: '01 / Kitchen & Nutrition',
+    title: 'Separate Veg & Non-Veg Kitchens',
     description:
-      'We run structured academic centres, weekly nutrition drives, senior care homes, and community medical camps—focused on showing up reliably rather than one-off charity.',
+      'Separate Vegetarian and Non-Vegetarian kitchens and utensils ensure every resident’s preferences are respected. An in-house dietician designs and refreshes menus every 15 days, alongside vitamin supplements and syrups.',
   },
   {
-    label: '02 / Vision',
-    title: 'Dignity without barriers',
+    label: '02 / Inclusive Community',
+    title: '100+ Members Living With Dignity',
     description:
-      'A society where every child has books, mentors, and encouragement to learn, and no elderly citizen or struggling family feels forgotten.',
+      'Over 100 senior citizens (male and female)—including around 35 non-Catholic elders—share a warm, respectful community life on our green Virar campus near Rajodi Beach.',
   },
   {
-    label: '03 / Values',
-    title: 'Transparency & empathy',
+    label: '03 / Clinical Readiness',
+    title: '24/7 Nursing & Doctor on Call',
     description:
-      'Every donation is accounted for with clear reporting and 12A & 80G documentation. Volunteers and donors stay connected directly to the people they help.',
+      'Dedicated Geriatric Units, Palliative Care Units, and an in-house ICU setup backed by 20+ full-time support staff and visiting doctors during working hours.',
   },
 ]
 
 const MILESTONES = [
   {
-    step: 'Year 1',
-    title: 'Weekend Learning Circles',
+    step: '1996',
+    title: 'Shree Peter Memorial Trust Founded',
     detail:
-      'Started with a handful of volunteers teaching children on woven mats with donated notebooks and chalkboards.',
+      'Established to serve underserved communities across non-formal education, addiction recovery, and care for physically and mentally challenged individuals.',
   },
   {
-    step: 'Growing Roots',
-    title: 'Daily Centres & Hunger Care',
+    step: 'Virar Campus',
+    title: '10-Acre Green Ashram Near Rajodi Beach',
     detail:
-      'Expanded to structured weekday academic support alongside regular cooked-meal and ration drives for daily-wage families.',
+      'Acquired lush land on Satpala Rajodi Road, Virar West to build dedicated residential wings for aged, bedridden, and psychiatric care.',
   },
   {
-    step: 'Expanding Care',
-    title: 'Old Age Home & Med Aid Camps',
+    step: 'Clinical Care',
+    title: 'Palliative, ICU & Geriatric Units',
     detail:
-      'Opened dedicated elder care support and began organizing free health checkup camps with volunteer doctors.',
+      'Added specialized care for paralysis, epilepsy, pre/post-operative recovery, and terminal illnesses with round-the-clock nursing.',
   },
   {
-    step: 'Today',
-    title: '12A & 80G Certified Community Impact',
+    step: 'Expansion',
+    title: '40 New Rooms & 24/7 Campus Security',
     detail:
-      'Supported by hundreds of individuals and CSR partners working together for lasting grassroots change.',
+      'Expanding residential rooms for homeless elders brought by local authorities, alongside safety perimeter walls and CCTV monitoring.',
   },
 ]
 
 function AboutPage() {
   return (
     <div>
-      {/* Editorial Intro + Wide Documentary Photo */}
+      {/* Editorial Intro + Wide Campus Photo */}
       <section className="border-b border-[#e8f0ec] bg-gradient-to-b from-white to-[#f8faf9] py-12 sm:py-16">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-10">
@@ -62,44 +69,45 @@ function AboutPage() {
                 About {SITE_NAME}
               </p>
               <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-[#101f1a] sm:text-4xl lg:text-5xl">
-                Built by everyday people who refused to{' '}
+                Serving elders with love and care{' '}
                 <span className="font-editorial font-semibold italic text-[#1a9c68]">
-                  look away.
+                  since 1996.
                 </span>
               </h1>
             </div>
             <div className="lg:col-span-5">
               <p className="text-base leading-relaxed text-[#4d5c56]">
-                We are students, working professionals, teachers, and families united by a simple
-                belief: a little time and shared resources can rewrite someone&apos;s future.
+                An initiative of {TRUST_NAME}, Mother Teresa&apos;s Home for Elders in Virar,
+                Mumbai has been a sanctuary for bedridden, paralyzed, mentally challenged, and
+                homeless seniors for over two decades.
               </p>
             </div>
           </div>
 
           <div className="mt-8 overflow-hidden rounded-2xl border border-[#dceae3] bg-[#0b3326] shadow-lg shadow-emerald-950/5 sm:mt-10">
             <img
-              src={SITE_IMAGES.volunteersCommunity}
-              alt="Our volunteers packing books and clothes for community distribution"
+              src={SITE_IMAGES.eveningWalk}
+              alt="Peaceful sunset walkway across the 10-acre Virar campus"
               className="aspect-[16/10] w-full object-cover sm:aspect-[16/8] lg:aspect-[21/8]"
             />
           </div>
         </div>
       </section>
 
-      {/* Editorial 3-Column Mission / Vision / Values */}
+      {/* Highlights of Old Age Home */}
       <section className="py-14 sm:py-20">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid gap-8 md:grid-cols-3 lg:gap-12">
-            {PILLARS.map((pillar) => (
-              <div key={pillar.title} className="border-t-2 border-[#3cc88f] pt-5">
+            {HIGHLIGHTS.map((item) => (
+              <div key={item.title} className="border-t-2 border-[#3cc88f] pt-5">
                 <p className="text-xs font-bold uppercase tracking-widest text-[#1a9c68]">
-                  {pillar.label}
+                  {item.label}
                 </p>
                 <h2 className="mt-2 text-xl font-extrabold text-[#101f1a] sm:text-2xl">
-                  {pillar.title}
+                  {item.title}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#4d5c56] sm:text-base">
-                  {pillar.description}
+                  {item.description}
                 </p>
               </div>
             ))}
@@ -128,7 +136,7 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Journey Timeline + Field Photos */}
+      {/* Journey Timeline + Real Campus Photos */}
       <section className="py-14 sm:py-20">
         <div className="mx-auto grid w-full max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
           <div className="lg:col-span-6">
@@ -136,9 +144,9 @@ function AboutPage() {
               Our Journey
             </p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#101f1a] sm:text-3xl lg:text-4xl">
-              How small steps grew into{' '}
+              Over two decades of{' '}
               <span className="font-editorial font-semibold italic text-[#1a9c68]">
-                steady change
+                compassionate service
               </span>
             </h2>
 
@@ -156,28 +164,45 @@ function AboutPage() {
                 </li>
               ))}
             </ol>
+
+            {/* Leadership & Inspiration */}
+            <div className="mt-10 rounded-2xl border border-[#e2e8e5] bg-[#f9fcfb] p-6">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1a9c68]">
+                Leadership &amp; Inspiration
+              </p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                {LEADERSHIP_TEAM.map((person) => (
+                  <div key={person.name}>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6b7c75]">
+                      {person.role}
+                    </p>
+                    <p className="mt-0.5 text-sm font-bold text-[#101f1a]">{person.name}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="grid gap-5 lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-[#e2e8e5]">
               <img
-                src={SITE_IMAGES.donateImpact}
-                alt="Students writing in notebooks in a bright sunlit classroom"
+                src={SITE_IMAGES.frontView}
+                alt="Mother Teresa Home for Elders main entrance in Virar"
                 className="aspect-[16/10] w-full object-cover"
               />
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="overflow-hidden rounded-2xl border border-[#e2e8e5]">
                 <img
-                  src={SITE_IMAGES.elderCelebration}
-                  alt="Senior citizens celebrating joyfully with volunteers"
+                  src={SITE_IMAGES.gardenPath}
+                  alt="Green tree-lined garden path on campus"
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>
               <div className="overflow-hidden rounded-2xl border border-[#e2e8e5]">
                 <img
-                  src={SITE_IMAGES.medicalCamp}
-                  alt="Doctor checking patient at community medical camp"
+                  src={SITE_IMAGES.campusGrounds}
+                  alt="Open grounds and expansion area at Virar ashram"
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>
@@ -186,30 +211,28 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Transparency & 80G Banner */}
+      {/* Certifications & Recognition */}
       <section className="border-t border-[#e8f0ec] bg-[#f8faf9] py-14 sm:py-16">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-[#d9ece3] bg-white p-6 shadow-sm sm:p-10 lg:flex-row lg:items-center">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1a9c68]">
-                <ShieldCheck className="h-4 w-4" />
-                Trust &amp; Accountability
+                <Award className="h-4 w-4" />
+                Certifications &amp; Recognition
               </div>
               <h3 className="mt-2 text-2xl font-extrabold text-[#101f1a]">
-                12A &amp; 80G Certified for Tax-Exempt Giving
+                Recognized Social Welfare &amp; Elder Care Institution
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-[#4d5c56]">
+                {CERTIFICATIONS_LIST.map((cert) => (
+                  <li key={cert} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1a9c68]" />
+                    <span>{cert}</span>
+                  </li>
+                ))}
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1a9c68]" />
-                  <span>Official donation receipts provided for every contribution</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1a9c68]" />
-                  <span>Direct allocation toward verified on-ground programs</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1a9c68]" />
-                  <span>Open for CSR partnerships and weekend volunteering</span>
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1a9c68]" />
+                  <span>Welcoming visitors &amp; CSR partners at our Virar West campus</span>
                 </li>
               </ul>
             </div>
@@ -219,13 +242,13 @@ function AboutPage() {
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3cc88f] to-[#1a7a50] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition hover:opacity-95"
               >
                 <Heart className="h-4 w-4 fill-current" />
-                Support Our Work
+                Support Our Elders
               </Link>
               <Link
                 to="/contact"
                 className="inline-flex items-center justify-center rounded-full border border-[#cce3d8] px-7 py-3 text-sm font-semibold text-[#155738] hover:bg-[#f0faf6]"
               >
-                Partner With Us
+                Visit or Contact Us
               </Link>
             </div>
           </div>

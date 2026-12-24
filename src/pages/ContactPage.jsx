@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from 'lucide-react'
-import { SITE_CONTACT, SITE_IMAGES } from '../constants/site'
+import { CheckCircle2, Clock, ExternalLink, Mail, MapPin, Phone, Send } from 'lucide-react'
+import { GMB_MAPS_URL, SITE_CONTACT, SITE_IMAGES, SITE_NAME } from '../constants/site'
 import { submitContactMessage } from '../services/donationService'
 
 const INITIAL_FORM = {
@@ -52,31 +52,42 @@ function ContactPage() {
             Contact Us
           </p>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#101f1a] sm:text-4xl lg:text-5xl">
-            Talk to a Real Person{' '}
+            Visit Our Virar Campus or{' '}
             <span className="font-editorial font-semibold italic text-[#1a9c68]">
-              on Our Team
+              Reach Our Team
             </span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#4d5c56]">
-            Whether you want to visit one of our centres, volunteer on weekends, request an 80G
-            receipt, or discuss a CSR partnership—we would love to hear from you.
+            We welcome families, visitors, and supporters to visit {SITE_NAME} in Virar West and
+            enjoy time with our elders, or inquire about admissions and donations.
           </p>
         </div>
       </section>
 
       <section className="py-12 sm:py-16">
         <div className="mx-auto grid w-full max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
-          {/* Contact Photo + Details */}
+          {/* Campus Photo + Real GMB / Website Locations & Numbers */}
           <div className="space-y-6 lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#dceae3] bg-white shadow-xs">
               <img
-                src={SITE_IMAGES.contactCentre}
-                alt="NGO coordinators welcoming a parent and child at the community help desk"
+                src={SITE_IMAGES.gardenPath}
+                alt="Green campus garden walkway at Mother Teresa Home Virar"
                 className="aspect-[16/9] w-full object-cover"
               />
-              <div className="px-5 py-3.5 text-xs leading-relaxed text-[#4d5c56]">
-                <strong className="text-[#101f1a]">Visit our centres:</strong> Drop by during
-                office hours to meet our coordinators and see our ongoing work.
+              <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 text-xs text-[#4d5c56]">
+                <span>
+                  <strong className="text-[#101f1a]">Virar West Campus:</strong> 10 acres near
+                  Rajodi Beach
+                </span>
+                <a
+                  href={GMB_MAPS_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-[#1a9c68] hover:underline"
+                >
+                  Google Maps
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </div>
             </div>
 
@@ -84,7 +95,9 @@ function ContactPage() {
               <div className="flex items-start gap-3.5 py-5">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#1a9c68]" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#101f1a]">Location 1 (Head Centre)</h3>
+                  <h3 className="text-sm font-bold text-[#101f1a]">
+                    Virar Campus (Old Age &amp; Care Home)
+                  </h3>
                   <p className="mt-1 text-sm leading-relaxed text-[#4d5c56]">
                     {SITE_CONTACT.addressPrimary}
                   </p>
@@ -94,22 +107,29 @@ function ContactPage() {
               <div className="flex items-start gap-3.5 py-5">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#1a9c68]" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#101f1a]">
-                    Location 2 (Old Age Care Home)
-                  </h3>
+                  <h3 className="text-sm font-bold text-[#101f1a]">Mumbai Office (Borivali West)</h3>
                   <p className="mt-1 text-sm leading-relaxed text-[#4d5c56]">
                     {SITE_CONTACT.addressSecondary}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#6b7c75]">
+                    Also at: {SITE_CONTACT.addressBorivaliBranch}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3.5 py-4">
-                <Phone className="h-5 w-5 shrink-0 text-[#1a9c68]" />
+              <div className="flex items-start gap-3.5 py-4">
+                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#1a9c68]" />
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#6b7c75]">
-                    Phone Number
+                    Virar Office &amp; Hospital Lines
                   </p>
-                  <p className="text-sm font-bold text-[#101f1a]">{SITE_CONTACT.phone}</p>
+                  <p className="mt-0.5 text-sm font-bold text-[#101f1a]">
+                    {SITE_CONTACT.phoneLines}
+                  </p>
+                  <p className="text-xs font-semibold text-[#4d5c56]">
+                    {SITE_CONTACT.phoneSecondary} &bull; Charitable Hospital:{' '}
+                    {SITE_CONTACT.phoneHospital}
+                  </p>
                 </div>
               </div>
 
@@ -129,7 +149,7 @@ function ContactPage() {
                 <Clock className="h-5 w-5 shrink-0 text-[#1a9c68]" />
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#6b7c75]">
-                    Office Hours
+                    Visiting Hours
                   </p>
                   <p className="text-sm font-bold text-[#101f1a]">{SITE_CONTACT.hours}</p>
                 </div>
@@ -140,9 +160,10 @@ function ContactPage() {
           {/* Leave a Message Form */}
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-[#e2e8e5] border-t-4 border-t-[#3cc88f] bg-white p-6 shadow-lg shadow-emerald-950/5 sm:p-9">
-              <h2 className="text-2xl font-extrabold text-[#101f1a]">Leave a Message</h2>
+              <h2 className="text-2xl font-extrabold text-[#101f1a]">Expect a Call From Us?</h2>
               <p className="mt-1 text-sm text-[#6b7c75]">
-                Write to us for volunteering, 80G receipt queries, or general support.
+                Write to us regarding elder care admissions, campus visits, birthday celebrations, or
+                donations.
               </p>
 
               {submittedTicket ? (
@@ -154,9 +175,9 @@ function ContactPage() {
                         Thank you, {submittedTicket.name}!
                       </h3>
                       <p className="mt-1 text-sm text-[#4d5c56]">
-                        Your message has been received (Reference:{' '}
+                        Your inquiry has been noted (Reference:{' '}
                         <strong className="text-[#101f1a]">{submittedTicket.ticketId}</strong>).
-                        Our team will get back to you shortly.
+                        Our Virar team will get back to you shortly.
                       </p>
                       <div className="mt-4 flex flex-wrap gap-3">
                         <button
@@ -170,7 +191,7 @@ function ContactPage() {
                           to="/donate#scan-to-donate"
                           className="rounded-lg border border-[#b8e8d0] bg-white px-4 py-2 text-xs font-bold text-[#155738] hover:bg-[#e9f8f1]"
                         >
-                          Go to Donate Page
+                          Scan to Donate
                         </Link>
                       </div>
                     </div>
@@ -236,7 +257,7 @@ function ContactPage() {
                         name="location"
                         value={form.location}
                         onChange={handleChange}
-                        placeholder="City / State"
+                        placeholder="City / Suburb"
                         className="w-full rounded-xl border border-[#dce4e0] px-3.5 py-2.5 text-sm text-[#101f1a] focus:border-[#3cc88f] focus:outline-none"
                       />
                     </div>
@@ -251,7 +272,7 @@ function ContactPage() {
                       rows={5}
                       value={form.message}
                       onChange={handleChange}
-                      placeholder="How can we help you or collaborate together?"
+                      placeholder="How can we assist you regarding senior care, visits, or donations?"
                       required
                       className="w-full rounded-xl border border-[#dce4e0] px-3.5 py-2.5 text-sm text-[#101f1a] focus:border-[#3cc88f] focus:outline-none"
                     />

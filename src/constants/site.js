@@ -1,47 +1,60 @@
-import heroEducationImg from '../assets/images/hero-education.jpg'
-import foodDriveImg from '../assets/images/food-drive.jpg'
-import elderCareImg from '../assets/images/elder-care.jpg'
+import mthLogoImg from '../assets/images/mth-logo.png'
+import mthFooterLogoImg from '../assets/images/mth-footer-logo.png'
+import mthFrontViewImg from '../assets/images/mth-front-view.jpeg'
+import mthSittingAreaImg from '../assets/images/mth-sitting-area.jpeg'
+import mthServicesCelebrationImg from '../assets/images/mth-services-celebration.jpg'
+import mthJoyMomentsImg from '../assets/images/mth-joy-moments.jpg'
+import mthEveningWalkImg from '../assets/images/mth-evening-walk.jpeg'
+import mthGardenPathImg from '../assets/images/mth-garden-path.jpeg'
+import mthCampusGroundsImg from '../assets/images/mth-campus-grounds.jpeg'
+import mthElderPortraitImg from '../assets/images/mth-elder-portrait.png'
 import medicalCampImg from '../assets/images/medical-camp.jpg'
-import volunteersCommunityImg from '../assets/images/volunteers-community.jpg'
-import storyMentoringImg from '../assets/images/story-mentoring.jpg'
-import skillWorkshopImg from '../assets/images/skill-workshop.jpg'
-import schoolKitsImg from '../assets/images/school-kits.jpg'
-import donateImpactImg from '../assets/images/donate-impact.jpg'
-import elderCelebrationImg from '../assets/images/elder-celebration.jpg'
-import contactCentreImg from '../assets/images/contact-centre.jpg'
 
-export const SITE_NAME = 'Will Donation NGO'
-export const SITE_SHORT_NAME = 'Will Donation'
+export const SITE_NAME = "Mother Teresa's Home for Elders"
+export const SITE_SHORT_NAME = 'Mother Teresa Home'
+export const TRUST_NAME = 'Shree Peter Memorial (SPM) Trust'
+export const SITE_MOTTO = 'Peace I leave with you...'
 export const SITE_TAGLINE =
-  'Working alongside communities to bring structured education, warm meals, dignified elder care, and accessible healthcare to families who need a fair chance.'
+  'A compassionate 10-acre home in Virar, Mumbai offering palliative care, bedridden & paralysis support, mental health care, and dignified senior living since 1996.'
+
+export const GMB_MAPS_URL =
+  'https://www.google.com/maps/place/MOTHER+TERESA+OLD+AGE+HOME-Palliative+Care+%7CBedridden%7CMental+Health+Care%7CParalyzed%7CElderly%7CBest+Old+Age+Home+in+Virar+Near/@19.4305288,72.7736302,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7abf6ac11e1b3:0xb3e4225ac09f5e72!8m2!3d19.4305288!4d72.7736302'
 
 export const SITE_IMAGES = {
-  heroEducation: heroEducationImg,
-  foodDrive: foodDriveImg,
-  elderCare: elderCareImg,
+  logo: mthLogoImg,
+  footerLogo: mthFooterLogoImg,
+  frontView: mthFrontViewImg,
+  sittingArea: mthSittingAreaImg,
+  servicesCelebration: mthServicesCelebrationImg,
+  joyMoments: mthJoyMomentsImg,
+  eveningWalk: mthEveningWalkImg,
+  gardenPath: mthGardenPathImg,
+  campusGrounds: mthCampusGroundsImg,
+  elderPortrait: mthElderPortraitImg,
   medicalCamp: medicalCampImg,
-  volunteersCommunity: volunteersCommunityImg,
-  storyMentoring: storyMentoringImg,
-  skillWorkshop: skillWorkshopImg,
-  schoolKits: schoolKitsImg,
-  donateImpact: donateImpactImg,
-  elderCelebration: elderCelebrationImg,
-  contactCentre: contactCentreImg,
 }
 
 export const SITE_CONTACT = {
-  email: 'email@example.com',
-  phone: '+91 00000 00000',
-  addressPrimary: '123 Example Street, Sample Nagar, City, State 000000',
-  addressSecondary: '456 Sample Care Lane, Example Locality, City, State 000000',
-  hours: 'Mon – Sat, 9:30 AM – 6:30 PM IST',
+  email: 'info@motherteresahome.in',
+  phonePrimary: '+91 88796 46870',
+  phoneLines: '+91 88796 46870 / 71 / 76',
+  phoneSecondary: '+91 89999 81194',
+  phoneHospital: '+91 89569 89049',
+  addressPrimary:
+    "Satpala Rajodi Road, Behind St. Joseph's College, Virar West, Palghar, Mumbai, Maharashtra 401301",
+  addressSecondary:
+    'Shop No. B/11, Highrise, L.M. Road, Opp. Mary Immaculate Girls High School, Borivali West, Mumbai 400103',
+  addressBorivaliBranch:
+    'Holy Cross Tower, IC Colony, Holy Cross Road, Borivali West, Mumbai 400103',
+  hours: 'Tue – Sun, 10:00 AM – 6:00 PM IST',
 }
 
+// Placeholder payment handles — replace with verified Trust UPI ID & Bank details before going live
 export const UPI_DETAILS = {
   upiId: 'example@upi',
-  payeeName: 'Will Donation NGO',
+  payeeName: "Mother Teresa's Home for Elders",
   bankName: 'Example Bank Name',
-  accountName: 'Will Donation NGO (Placeholder)',
+  accountName: 'Shree Peter Memorial Trust (Placeholder)',
   accountNumber: '0000 0000 0000 0000',
   ifscCode: 'EXMP0000000',
 }
@@ -49,17 +62,17 @@ export const UPI_DETAILS = {
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
-  { label: 'Programs', to: '/programs' },
+  { label: 'Care Services', to: '/programs' },
   { label: 'Contact Us', to: '/contact' },
 ]
 
 export const DONATION_CAUSES = [
   'Where Needed Most',
-  'Student Education Support',
-  'Food Drive Initiatives',
-  'Old Age Care Support',
-  'Medical & Healthcare Support',
-  'Community Welfare',
+  'Sponsor A Homeless Elder (₹15,000/mo)',
+  'One Month Grocery & Utilities (₹35,000/mo)',
+  'Monthly Medicines & ICU Care (₹20,000/mo)',
+  'Sponsor A Birthday Celebration',
+  '40 Rooms Expansion & Safety Wall / CCTV',
 ]
 
 export const DONATION_PRESET_AMOUNTS = [
@@ -74,172 +87,211 @@ export const DONATION_PRESET_AMOUNTS = [
 
 export const MONTHLY_SUPPORTED_AMOUNTS = [300, 500, 1000, 2000, 4500]
 
-export const DONATION_IMPACT_NOTES = [
-  { min: 4500, text: 'Supports a child’s structured learning, books, and mentorship for an entire quarter.' },
-  { min: 2000, text: 'Provides essential ration kits and medical screening support for two vulnerable families.' },
-  { min: 1000, text: 'Covers monthly school notebooks, learning supplies, and mentoring for a student.' },
-  { min: 500, text: 'Helps fund warm community meals and senior citizen care supplies for a week.' },
-  { min: 250, text: 'Provides freshly cooked nutritious meals for 5 children and community members.' },
-  { min: 1, text: 'Every contribution adds up directly toward meals, notebooks, and essential care.' },
+export const DONATION_BENEFITS = [
+  '24/7 Nursing & Palliative Care',
+  'Bedridden & Paralyzed Elder Support',
+  'Mental Health & Psychiatric Rehabilitation',
+  'Monthly Medicines & ICU Medical Units',
+  'Nutritious Meals (Veg & Non-Veg Kitchens)',
+  'Shelter for Homeless Senior Citizens',
+  'Birthday Celebrations with Our Elders',
+  '40 Rooms Expansion & 24/7 Campus Security',
 ]
 
-export const DONATION_BENEFITS = [
-  'Student Education & Learning Support',
-  'Food Drives & Essential Nutrition',
-  'Elder Care & Senior Support',
-  'Medical Equipment & Healthcare Support',
-  'Skill Development & Mentorship',
-  'Community Welfare & Essential Needs',
-  'Support for Children & Families in Need',
-  '80G Tax Exemption Receipt',
+export const DONATION_SPONSORSHIPS = [
+  {
+    title: 'Sponsor A Homeless Elder',
+    cost: 'Approx. ₹15,000 / month',
+    detail:
+      'We care for 15+ homeless elders brought in by local authorities—providing full shelter, food, clothes, and medical supervision.',
+  },
+  {
+    title: 'One Month Grocery & Utilities',
+    cost: 'Approx. ₹35,000 / month',
+    detail:
+      'Covers monthly groceries, fresh vegetables, milk, biscuits, soaps, and toiletries for 80–100+ elderly residents.',
+  },
+  {
+    title: 'Monthly Medicines & Care',
+    cost: 'Approx. ₹20,000 / month',
+    detail:
+      'Supports daily prescription medicines, vitamin supplements, syrups, and palliative nursing supplies.',
+  },
+  {
+    title: 'Donate / Sponsor A Birthday',
+    cost: 'Celebrate With Elders',
+    detail:
+      'Pledge your or your child’s birthday, or sponsor an elder’s birthday with cake, snacks, and small gifts.',
+  },
 ]
 
 export const DONATION_PROCESS_STEPS = [
   {
     step: 1,
-    title: 'You Make a Donation',
+    title: 'Scan & Contribute',
     description:
-      'Choose your amount and complete your one-time or monthly contribution securely online.',
+      'Scan the UPI QR code or use bank transfer to send any amount securely and directly.',
   },
   {
     step: 2,
-    title: 'Donation Supports Programs',
+    title: 'Share Your Details',
     description:
-      'Your contribution funds academic support, nutritious meals, healthcare equipment, and elder care.',
+      'Send your transaction screenshot and contact info so our Virar office can acknowledge your gift.',
   },
   {
     step: 3,
-    title: 'Communities Receive Support',
+    title: 'Care Reaches Residents',
     description:
-      'Children, seniors, and families receive structured guidance, essential supplies, and compassionate care.',
+      'Your contribution directly funds meals, daily medicines, nursing care, and shelter for 100+ elders.',
   },
   {
     step: 4,
-    title: 'You Stay Connected',
+    title: 'Visit Our Virar Campus',
     description:
-      'Receive your official 80G tax receipt and follow on-ground impact stories and program updates.',
+      'We warmly invite donors and families to visit our Virar ashram and spend time with our residents.',
   },
 ]
 
 export const DONATION_FAQS = [
   {
-    question: 'What areas does Will Donation NGO support?',
+    question: "Who runs Mother Teresa's Home for Elders?",
     answer:
-      'We support student education, food drives, elder care, medical equipment, skill development, mentorship, and essential community welfare initiatives.',
+      'Mother Teresa’s Home for Elders in Virar, Mumbai is an initiative of Shree Peter Memorial (SPM) Trust, founded in 1996 and serving elderly, bedridden, and vulnerable adults for over two decades.',
   },
   {
-    question: 'How will my donation help children, families, and communities?',
+    question: 'What types of medical and elder care do you provide?',
     answer:
-      'Your donation helps provide structured education, nutritious meals, care for senior citizens, medical assistance, learning resources, and essential community support.',
+      'We specialize in Palliative Care, Semi-Palliative Care, Geriatric Care, and Psychiatric / Mental Health Care—supporting bedridden elders, paralysis patients, epilepsy cases, and pre/post-operative recovery with 24/7 nursing staff and doctors on call.',
   },
   {
-    question: 'Can I choose which cause my donation supports?',
+    question: 'How are meals and dietary needs managed?',
     answer:
-      'Yes. You can select your preferred cause in the donation form, and we will direct your contribution toward that program based on active on-ground needs.',
+      'We maintain separate Vegetarian and Non-Vegetarian kitchens with dedicated utensils. An in-house dietician plans and updates the menu every 15 days, along with nutritional supplements and vitamins.',
   },
   {
-    question: 'Will I receive a donation receipt and 80G tax benefit?',
+    question: 'Can we sponsor groceries, medicines, or celebrate a birthday at the Home?',
     answer:
-      'Yes, an official donation receipt is generated for every contribution. Eligible donations qualify for 80G tax benefits under prevailing income-tax rules when you provide your PAN details.',
+      'Yes. Donors regularly sponsor monthly groceries (~₹35,000), monthly medicines (~₹20,000), a homeless elder’s care (~₹15,000/month), or celebrate birthdays with cake, snacks, and gifts for our 80–100+ residents.',
   },
   {
-    question: 'How do monthly donations work?',
+    question: 'Can families visit the Virar campus before donating or seeking admission?',
     answer:
-      'Monthly recurring plans are available for ₹300, ₹500, ₹1,000, ₹2,000, and ₹4,500. You can switch between a one-time gift and a monthly plan directly inside the donation form.',
+      'Yes, visitors are warmly welcome at our 10-acre Virar West campus (Satpala Rajodi Road) Tuesday through Sunday between 10:00 AM and 6:00 PM. You can also reach our Virar or Borivali offices by phone.',
   },
   {
-    question: 'Can companies support through CSR partnerships?',
+    question: 'How do I receive an acknowledgement or receipt after scanning the QR code?',
     answer:
-      'Yes. We welcome CSR collaborations for education centers, digital learning, healthcare drives, and community welfare initiatives. Reach out via our Contact Us page.',
+      'After completing your UPI or bank transfer, please share your payment screenshot and details at info@motherteresahome.in or +91 88796 46870 so our office can issue your official receipt.',
   },
 ]
 
 export const NGO_PROGRAMS = [
   {
-    id: 'education',
-    title: 'Student Education Support',
-    category: 'Student Education Support',
-    subtitle: 'Structured Academic & Learning Centres',
-    image: schoolKitsImg,
-    imageAlt: 'Happy schoolchildren holding new backpacks and notebooks in a sunlit courtyard',
-    impactMetric: '1,200+ students mentored weekly',
+    id: 'palliative-bedridden',
+    title: 'Palliative & Bedridden Care',
+    category: 'Sponsor A Homeless Elder (₹15,000/mo)',
+    subtitle: '24/7 Specialized Geriatric & Nursing Support',
+    image: mthSittingAreaImg,
+    imageAlt: 'Elderly residents resting comfortably in the shaded courtyard of Mother Teresa Home',
+    impactMetric: '24/7 trained nursing care',
     description:
-      'Daily academic lectures, learning assessments, mentorship, school kits, and skill exposure for underserved children from primary grades through Standard 12th.',
+      'Dedicated residential care for bedridden and semi-bedridden senior citizens (male and female) living with terminal illness or severe frailty—offering compassionate assistance, hygiene, and comfort every hour.',
     highlights: [
-      'Regular learning assessments & study habits',
-      'Books, stationery & digital learning access',
-      'One-on-one mentorship & career guidance',
+      'Round-the-clock trained nursing & attendant care',
+      'Single, double, and assisted living care units',
+      'Compassionate palliative & terminal illness comfort',
     ],
   },
   {
-    id: 'hunger-care',
-    title: 'Food Drive Initiatives',
-    category: 'Food Drive Initiatives',
-    subtitle: 'Nutritious Meals & Hunger Care',
-    image: foodDriveImg,
-    imageAlt: 'Volunteers serving freshly cooked meals during a community food drive',
-    impactMetric: '45,000+ warm meals served',
-    description:
-      'Organized weekly and community food drives delivering freshly cooked nutritious meals and dry ration kits to daily-wage families and vulnerable households.',
-    highlights: [
-      'Freshly prepared community meal distributions',
-      'Monthly essential ration kits for families',
-      'Child nutrition & school meal support',
-    ],
-  },
-  {
-    id: 'old-age-care',
-    title: 'Old Age Care Support',
-    category: 'Old Age Care Support',
-    subtitle: 'Dignity & Companionship for Seniors',
-    image: elderCareImg,
-    imageAlt: 'Elderly residents smiling and talking with a volunteer in a sunlit courtyard',
-    impactMetric: '120+ senior citizens cared for daily',
-    description:
-      'Safe shelter, daily meals, routine health checkups, emotional companionship, and recreational activities for abandoned and elderly citizens.',
-    highlights: [
-      'Safe residential & community elder care',
-      'Regular medical checkups & medicines',
-      'Festival celebrations & companionship',
-    ],
-  },
-  {
-    id: 'med-aid',
-    title: 'Medical & Healthcare Support',
-    category: 'Medical & Healthcare Support',
-    subtitle: 'Preventive Camps & Essential Medical Aid',
+    id: 'paralysis-rehab',
+    title: 'Paralysis & Post-Operative Care',
+    category: 'Monthly Medicines & ICU Care (₹20,000/mo)',
+    subtitle: 'Mobility, Physiotherapy & Recovery',
     image: medicalCampImg,
-    imageAlt: 'Doctor conducting a checkup at an outdoor community medical camp',
-    impactMetric: '85+ health camps organized',
+    imageAlt: 'Doctor conducting a medical checkup and monitoring blood pressure for a senior resident',
+    impactMetric: '300+ successful recoveries',
     description:
-      'Medical equipment support, preventive health screening camps, essential medicines, and emergency healthcare assistance for low-income communities.',
+      'Structured medical and rehabilitative support for seniors recovering from paralysis, epilepsy, physical handicaps, or pre and post-operative conditions—guided by doctors on call and nursing staff.',
     highlights: [
-      'Free preventive health & eye checkup camps',
-      'Essential medical equipment & mobility aids',
-      'Medicine assistance for chronic care',
+      'Pre & post-operative nursing supervision',
+      'Paralysis, mobility & physical handicap assistance',
+      'Regular doctor evaluations & medicine scheduling',
     ],
   },
   {
-    id: 'community-welfare',
-    title: 'Community Welfare & Skill Development',
-    category: 'Community Welfare',
-    subtitle: 'Self-Reliance & Vocational Training',
-    image: skillWorkshopImg,
-    imageAlt: 'Women learning tailoring and sewing skills together in a sunlit workshop',
-    impactMetric: '300+ active grassroots volunteers',
+    id: 'mental-health',
+    title: 'Mental Health & Psychiatric Care',
+    category: '40 Rooms Expansion & Safety Wall / CCTV',
+    subtitle: 'Psychiatry Care & Safe Shelter',
+    image: mthJoyMomentsImg,
+    imageAlt: 'Caregivers and senior residents sharing warm laughter in the courtyard',
+    impactMetric: 'Safe 10-acre protected campus',
     description:
-      'Vocational training, tailoring workshops, clothing and winter collection drives, and grassroots empowerment programs that help families achieve long-term self-reliance.',
+      'A dedicated psychiatric and mental health care wing providing safe shelter, daily medication, counseling, and respectful companionship for mentally challenged and vulnerable adults and elders.',
     highlights: [
-      'Youth & women vocational skill workshops',
-      'Seasonal clothing & blanket collection drives',
-      'Collaborative grassroots NGO outreach',
+      'Structured psychiatric supervision & care',
+      'Safe living environment for homeless & abandoned adults',
+      'Emotional support, prayer hall & calming routines',
+    ],
+  },
+  {
+    id: 'icu-medical',
+    title: 'Geriatric Medical & ICU Support',
+    category: 'Monthly Medicines & ICU Care (₹20,000/mo)',
+    subtitle: 'In-House ICU, Geriatric Units & Pharmacy',
+    image: mthFrontViewImg,
+    imageAlt: 'Mother Teresa Home for Elders building in Virar surrounded by trees',
+    impactMetric: 'In-house ICU & doctor on call',
+    description:
+      'Equipped with dedicated Geriatric Units, Palliative Care Units, an in-house ICU setup, and visiting multi-specialty doctors so seniors receive timely medical intervention without stressful delays.',
+    highlights: [
+      'In-house ICU unit & geriatric care wards',
+      'Doctor available on premises during working hours',
+      'Daily vital monitoring & vitamin supplementation',
+    ],
+  },
+  {
+    id: 'nutrition-living',
+    title: 'Nutritious Kitchens & Joyful Living',
+    category: 'One Month Grocery & Utilities (₹35,000/mo)',
+    subtitle: 'Dietician-Planned Meals & 10-Acre Virar Campus',
+    image: mthServicesCelebrationImg,
+    imageAlt: 'Nursing staff and elderly residents celebrating a birthday with cake',
+    impactMetric: '100+ members cared for daily',
+    description:
+      'Separate Vegetarian and Non-Vegetarian kitchens with dedicated utensils, menus updated every 15 days by an in-house dietician, plus birthday celebrations, evening walks, and green grounds near Rajodi Beach.',
+    highlights: [
+      'Separate Veg & Non-Veg kitchens and utensils',
+      'In-house dietician planning menus every 15 days',
+      '10-acre green campus with walking paths & chapel',
     ],
   },
 ]
 
 export const IMPACT_STATS = [
-  { value: '12,500+', label: 'Lives Impacted' },
-  { value: '45,000+', label: 'Meals Served' },
-  { value: '1,200+', label: 'Students Mentored' },
-  { value: '12A & 80G', label: 'Certified NGO' },
+  { value: '100+', label: 'Old Age Members' },
+  { value: '20+', label: 'Dedicated Support Staff' },
+  { value: '300+', label: 'Successful Treatments' },
+  { value: 'Since 1996', label: 'SPM Trust Legacy' },
+]
+
+export const LEADERSHIP_TEAM = [
+  {
+    role: 'Our Inspiration',
+    name: 'Late Peter Lobo',
+  },
+  {
+    role: 'Our Dedication',
+    name: 'Late Teresa Lobo',
+  },
+  {
+    role: 'Chief Consultant',
+    name: 'PradipKumar Karnik',
+  },
+]
+
+export const CERTIFICATIONS_LIST = [
+  'National Mahila Rattan Gold Medal',
+  'Indira Gandhi Sadbhavna Award',
+  'Part of Tata CSR Hub (TISS)',
 ]
